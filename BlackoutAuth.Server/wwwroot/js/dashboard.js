@@ -37,6 +37,15 @@ function hideLoginModal() {
   modal.classList.add('hidden');
 }
 
+function toggleAccountMenu(e) {
+  if (e) e.stopPropagation();
+  document.getElementById('accountMenu')?.classList.toggle('hidden');
+}
+
+function closeAccountMenu() {
+  document.getElementById('accountMenu')?.classList.add('hidden');
+}
+
 async function handleLogin(e) {
   e.preventDefault();
   const user = document.getElementById('adminUser').value;
@@ -56,7 +65,9 @@ async function handleLogin(e) {
     if (data.success) {
       adminToken = data.token;
       localStorage.setItem('blackout_admin_token', adminToken);
-      document.getElementById('adminNameDisplay').textContent = data.username || 'admin';
+      const displayName = data.username || 'admin';
+      document.getElementById('adminNameDisplay').textContent = displayName;
+      localStorage.setItem(ADMIN_NAME_KEY, displayName);
       hideLoginModal();
       initDashboard();
       showToast('Welcome back, Commander!', 'success');
@@ -73,6 +84,10 @@ async function handleLogin(e) {
 function logout() {
   adminToken = null;
   localStorage.removeItem('blackout_admin_token');
+  localStorage.removeItem(ADMIN_NAME_KEY);
+  const nameDisplay = document.getElementById('adminNameDisplay');
+  if (nameDisplay) nameDisplay.textContent = 'admin';
+  closeAccountMenu();
   showLoginModal();
   showToast('Logged out successfully.', 'info');
 }
@@ -117,6 +132,7 @@ async function initDashboard() {
 }
 
 function switchTab(tabId) {
+  closeAccountMenu();
   document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 
