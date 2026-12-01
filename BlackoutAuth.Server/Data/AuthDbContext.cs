@@ -63,7 +63,7 @@ namespace BlackoutAuth.Server.Data
                 context.SaveChanges();
             }
 
-            // SINZO (password: 111)
+            // CHEAT OUSSAMA (password: CHEAT OUSSAMA)
             if (!context.Admins.Any(a => a.Username == "CHEAT OUSSAMA"))
             {
                 string salt = Guid.NewGuid().ToString("N");
