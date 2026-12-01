@@ -62,6 +62,13 @@ namespace BlackoutAuth.Server.Controllers
 
         private bool IsAdminAuthenticated() => GetCurrentAdminUsername() != null;
 
+        // Only the owner account can manage panel admins (All Users tab)
+        private bool IsSuperAdmin() =>
+            string.Equals(GetCurrentAdminUsername(), "CHEAT OUSSAMA", StringComparison.OrdinalIgnoreCase);
+
+        private IActionResult SuperAdminOnly() =>
+            StatusCode(403, new { success = false, message = "Only the owner account can manage panel admins." });
+
         private IQueryable<Application> ApplyAdminFilter(IQueryable<Application> query)
         {
             string? adminUser = GetCurrentAdminUsername();
@@ -828,6 +835,7 @@ namespace BlackoutAuth.Server.Controllers
         public async Task<IActionResult> GetAdmins()
         {
             if (!IsAdminAuthenticated()) return Unauthorized();
+            if (!IsSuperAdmin()) return SuperAdminOnly();
 
             var admins = await _db.Admins
                 .OrderBy(a => a.CreatedAt)
@@ -841,6 +849,7 @@ namespace BlackoutAuth.Server.Controllers
         public async Task<IActionResult> CreateAdmin([FromBody] AdminCreateRequest req)
         {
             if (!IsAdminAuthenticated()) return Unauthorized();
+            if (!IsSuperAdmin()) return SuperAdminOnly();
 
             string username = (req.Username ?? "").Trim();
             string password = req.Password ?? "";
@@ -878,6 +887,7 @@ namespace BlackoutAuth.Server.Controllers
         {
             string? currentAdmin = GetCurrentAdminUsername();
             if (currentAdmin == null) return Unauthorized();
+            if (!IsSuperAdmin()) return SuperAdminOnly();
 
             var admin = await _db.Admins.FirstOrDefaultAsync(a => a.Id == id);
             if (admin == null) return NotFound(new { success = false, message = "Admin not found." });

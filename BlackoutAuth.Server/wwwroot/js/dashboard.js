@@ -7,12 +7,23 @@ let appsCache = [];
 let chartInstance = null;
 
 const ADMIN_NAME_KEY = 'blackout_admin_name';
+const SUPER_ADMIN_USERNAME = 'CHEAT OUSSAMA';
+
+function isSuperAdmin() {
+  return (localStorage.getItem(ADMIN_NAME_KEY) || '').trim().toLowerCase() === SUPER_ADMIN_USERNAME.toLowerCase();
+}
+
+function applyAdminTabVisibility() {
+  const allowed = isSuperAdmin();
+  document.querySelectorAll('[data-tab="allusers"]').forEach(el => el.classList.toggle('hidden', !allowed));
+}
 
 // Initialize on Load
 document.addEventListener('DOMContentLoaded', () => {
   const savedName = localStorage.getItem(ADMIN_NAME_KEY);
   const nameDisplay = document.getElementById('adminNameDisplay');
   if (savedName && nameDisplay) nameDisplay.textContent = savedName;
+  applyAdminTabVisibility();
 
   document.addEventListener('click', (e) => {
     const dropdown = document.getElementById('accountDropdown');
@@ -68,6 +79,7 @@ async function handleLogin(e) {
       const displayName = data.username || 'admin';
       document.getElementById('adminNameDisplay').textContent = displayName;
       localStorage.setItem(ADMIN_NAME_KEY, displayName);
+      applyAdminTabVisibility();
       hideLoginModal();
       initDashboard();
       showToast('Welcome back, Commander!', 'success');
@@ -87,6 +99,7 @@ function logout() {
   localStorage.removeItem(ADMIN_NAME_KEY);
   const nameDisplay = document.getElementById('adminNameDisplay');
   if (nameDisplay) nameDisplay.textContent = 'admin';
+  applyAdminTabVisibility();
   closeAccountMenu();
   showLoginModal();
   showToast('Logged out successfully.', 'info');
@@ -133,6 +146,7 @@ async function initDashboard() {
 
 function switchTab(tabId) {
   closeAccountMenu();
+  if (tabId === 'allusers' && !isSuperAdmin()) tabId = 'dashboard';
   document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
 

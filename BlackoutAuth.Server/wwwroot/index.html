@@ -148,14 +148,14 @@
           <i class="fa-solid fa-window-maximize w-5 text-center text-[13px]"></i>
           <span>Integration Guide</span>
         </button>
-        <button onclick="switchTab('allusers')" class="nav-item w-full flex items-center gap-3 px-3 py-3 rounded-lg text-[13px] font-medium transition-all" data-tab="allusers">
-          <i class="fa-solid fa-user-shield w-5 text-center text-[13px]"></i>
-          <span>All Users</span>
-        </button>
       </nav>
 
       <!-- Bottom Navigation -->
       <div class="px-3 pt-2 pb-1 border-t border-[#1a1c22] space-y-0.5 shrink-0">
+        <button onclick="switchTab('allusers')" class="nav-item hidden w-full flex items-center gap-3 px-3 py-3 rounded-lg text-[13px] font-medium transition-all" data-tab="allusers">
+          <i class="fa-solid fa-user-shield w-5 text-center text-[13px]"></i>
+          <span>All Users</span>
+        </button>
         <button onclick="switchTab('settings')" class="nav-item w-full flex items-center gap-3 px-3 py-3 rounded-lg text-[13px] font-medium transition-all" data-tab="settings">
           <i class="fa-solid fa-gear w-5 text-center text-[13px]"></i>
           <span>Settings</span>
@@ -1467,6 +1467,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
 
   <!-- Application Logic -->
-  <script src="js/dashboard.js?v=2.7"></script>
+  <script src="js/dashboard.js?v=2.8"></script>
 </body>
 </html>
