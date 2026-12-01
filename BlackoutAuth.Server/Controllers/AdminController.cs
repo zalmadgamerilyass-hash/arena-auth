@@ -27,6 +27,7 @@ namespace BlackoutAuth.Server.Controllers
         }
 
         public record AdminLoginRequest(string Username, string Password);
+        public record AdminCreateRequest(string Username, string Password);
         public record AppCreateRequest(string Name, string OwnerId, string Version, bool HwidLockEnabled, string? DownloadUrl, string? DiscordWebhookUrl);
         public record AppUpdateRequest(string Name, string Version, bool IsEnabled, bool HwidLockEnabled, string? DownloadUrl, string? DiscordWebhookUrl);
         public record KeyGenerateRequest(string AppId, int Count, int DurationDays, int Level, string? Prefix, string? Note, int MaxUses);
@@ -819,6 +820,99 @@ namespace BlackoutAuth.Server.Controllers
             string url = body.GetValueOrDefault("url", "");
             await DiscordService.SendAlertAsync(url, "Webhook Test", "CHEAT OUSSAMA Discord notification is working successfully!", 0x22C55E);
             return Ok(new { success = true, message = "Test notification sent." });
+        }
+
+        // ================= PANEL ADMINS =================
+
+        [HttpGet("admins")]
+        public async Task<IActionResult> GetAdmins()
+        {
+            if (!IsAdminAuthenticated()) return Unauthorized();
+
+            var admins = await _db.Admins
+                .OrderBy(a => a.CreatedAt)
+                .Select(a => new { a.Id, a.Username, a.CreatedAt, a.LastLogin })
+                .ToListAsync();
+
+            return Ok(new { success = true, admins });
+        }
+
+        [HttpPost("admins")]
+        public async Task<IActionResult> CreateAdmin([FromBody] AdminCreateRequest req)
+        {
+            if (!IsAdminAuthenticated()) return Unauthorized();
+
+            string username = (req.Username ?? "").Trim();
+            string password = req.Password ?? "";
+
+            if (username.Length < 3 || username.Length > 32)
+                return BadRequest(new { success = false, message = "Username must be between 3 and 32 characters." });
+
+            if (!System.Text.RegularExpressions.Regex.IsMatch(username, @"^[A-Za-z0-9 _.\-]+$"))
+                return BadRequest(new { success = false, message = "Username can only contain letters, numbers, spaces, dots, dashes and underscores." });
+
+            if (password.Length < 6)
+                return BadRequest(new { success = false, message = "Password must be at least 6 characters." });
+
+            bool exists = await _db.Admins.AnyAsync(a => a.Username.ToLower() == username.ToLower());
+            if (exists)
+                return BadRequest(new { success = false, message = "This username is already taken." });
+
+            string salt = Guid.NewGuid().ToString("N");
+            var admin = new AdminUser
+            {
+                Username = username,
+                Salt = salt,
+                PasswordHash = AuthDbContext.HashPassword(password, salt),
+                CreatedAt = DateTime.UtcNow
+            };
+
+            _db.Admins.Add(admin);
+            await _db.SaveChangesAsync();
+
+            return Ok(new { success = true, admin = new { admin.Id, admin.Username, admin.CreatedAt } });
+        }
+
+        [HttpDelete("admins/{id:int}")]
+        public async Task<IActionResult> DeleteAdmin(int id)
+        {
+            string? currentAdmin = GetCurrentAdminUsername();
+            if (currentAdmin == null) return Unauthorized();
+
+            var admin = await _db.Admins.FirstOrDefaultAsync(a => a.Id == id);
+            if (admin == null) return NotFound(new { success = false, message = "Admin not found." });
+
+            if (string.Equals(admin.Username, currentAdmin, StringComparison.OrdinalIgnoreCase))
+                return BadRequest(new { success = false, message = "You cannot delete your own account." });
+
+            // Move any applications owned by the deleted admin to the current admin
+            var ownedApps = await _db.Applications.Where(a => a.AdminUsername == admin.Username).ToListAsync();
+            foreach (var app in ownedApps)
+            {
+                app.AdminUsername = currentAdmin;
+            }
+
+            // Revoke active panel sessions for the deleted admin
+            lock (_adminSessions)
+            {
+                foreach (var token in _adminSessions
+                    .Where(kv => string.Equals(kv.Value.Username, admin.Username, StringComparison.OrdinalIgnoreCase))
+                    .Select(kv => kv.Key)
+                    .ToList())
+                {
+                    _adminSessions.Remove(token);
+                }
+            }
+
+            lock (_userActiveToken)
+            {
+                _userActiveToken.Remove(admin.Username);
+            }
+
+            _db.Admins.Remove(admin);
+            await _db.SaveChangesAsync();
+
+            return Ok(new { success = true, message = $"Admin '{admin.Username}' deleted." });
         }
 
         [HttpGet("/api/download/{fileType}")]

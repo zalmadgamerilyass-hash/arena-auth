@@ -151,6 +151,7 @@ function switchTab(tabId) {
     files: 'Protected Binary Distribution',
     logs: 'Security Event Stream',
     sdk: 'Client SDK Integration Guide',
+    allusers: 'Panel Admin Accounts',
     settings: 'Server & Security Settings'
   };
   document.getElementById('pageTitle').textContent = titles[tabId] || 'Dashboard';
@@ -163,6 +164,7 @@ function switchTab(tabId) {
   if (tabId === 'files') loadFiles();
   if (tabId === 'logs') loadLogs();
   if (tabId === 'sdk') updateSdkCodeView();
+  if (tabId === 'allusers') loadAdmins();
   if (tabId === 'settings') loadSettingsAppVersion();
 }
 
@@ -913,6 +915,105 @@ async function handleUserCreateDirect(e) {
     }
   } catch (err) {
     showToast('Error creating user account.', 'error');
+  }
+}
+
+// ================= PANEL ADMINS (ALL USERS) =================
+let adminsCache = [];
+
+async function loadAdmins() {
+  try {
+    const data = await apiFetch(`${API_BASE}/admins`);
+    if (data.success) {
+      adminsCache = data.admins;
+      renderAdmins();
+    }
+  } catch (e) {
+    console.error('Admins error:', e);
+  }
+}
+
+function renderAdmins() {
+  const tbody = document.getElementById('adminsTableBody');
+  if (!tbody) return;
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const fmt = d => d ? new Date(d).toISOString().replace('T', ' ').substring(0, 16) : '—';
+  const search = (document.getElementById('adminSearch')?.value || '').toLowerCase();
+  const currentName = (localStorage.getItem(ADMIN_NAME_KEY) || '').toLowerCase();
+  const rows = adminsCache.filter(a => (a.username || '').toLowerCase().includes(search));
+
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" class="text-center py-8 text-slate-500">No admin accounts found.</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = rows.map(a => {
+    const isSelf = currentName && currentName === (a.username || '').toLowerCase();
+    return `
+      <tr class="hover:bg-slate-900/40 transition-colors">
+        <td class="px-6 py-4 font-bold text-white flex items-center gap-2">
+          <i class="fa-solid fa-user-shield text-green-400 text-sm"></i>
+          <span>${esc(a.username)}</span>
+          ${isSelf ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-green-950/40 text-green-300 border border-green-800/40 text-[9px] uppercase">You</span>' : ''}
+        </td>
+        <td class="px-6 py-4"><span class="badge-active">Active</span></td>
+        <td class="px-6 py-4 text-slate-300">${fmt(a.createdAt)}</td>
+        <td class="px-6 py-4 text-slate-400">${fmt(a.lastLogin)}</td>
+        <td class="px-6 py-4 text-right">
+          ${isSelf
+            ? '<span class="text-[10px] text-slate-600 font-mono uppercase">Current Session</span>'
+            : `<button onclick="deleteAdmin(${a.id})" title="Delete" class="p-1 text-slate-400 hover:text-rose-400"><i class="fa-solid fa-trash-can text-xs"></i></button>`}
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+
+function openAdminCreateModal() {
+  document.getElementById('adminCreateName').value = '';
+  document.getElementById('adminCreatePass').value = '';
+  document.getElementById('adminCreateModal').classList.remove('hidden');
+}
+
+async function handleAdminCreate(e) {
+  e.preventDefault();
+  const username = document.getElementById('adminCreateName').value.trim();
+  const password = document.getElementById('adminCreatePass').value;
+
+  try {
+    const data = await apiFetch(`${API_BASE}/admins`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ username, password })
+    });
+
+    if (data.success) {
+      showToast(`Admin '${username}' created. They can now log in.`, 'success');
+      closeModal('adminCreateModal');
+      await loadAdmins();
+    } else {
+      showToast(data.message || 'Failed to create admin.', 'error');
+    }
+  } catch (err) {
+    showToast('Error creating admin.', 'error');
+  }
+}
+
+async function deleteAdmin(id) {
+  const admin = adminsCache.find(x => x.id === id);
+  const username = admin ? admin.username : 'this admin';
+  if (!confirm(`Delete admin '${username}'? Their applications will be moved to your account.`)) return;
+  try {
+    const data = await apiFetch(`${API_BASE}/admins/${id}`, { method: 'DELETE' });
+    if (data.success) {
+      showToast(data.message, 'info');
+      await loadAdmins();
+    } else {
+      showToast(data.message || 'Failed to delete admin.', 'error');
+    }
+  } catch (e) {
+    showToast('Failed to delete admin.', 'error');
   }
 }
 
