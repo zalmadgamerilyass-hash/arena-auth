@@ -6,13 +6,15 @@
   <title>CHEAT OUSSAMA — Secure Licensing & Identity Control</title>
   <!-- Tailwind CSS & Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="icon" type="image/png" href="img/logo.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3.1">
+  <link rel="stylesheet" href="css/style.css?v=3.2">
 </head>
 <body class="bg-[#07080B] text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-green-600 selection:text-white relative">
 
@@ -112,9 +114,14 @@
     <!-- SIDEBAR -->
     <aside class="w-64 bg-[#090a0d] border-r border-[#1a1c22] flex flex-col shrink-0 relative z-20">
       <!-- Brand -->
-      <div class="pt-6 pb-4 flex flex-col items-center justify-center shrink-0">
-        <img src="img/logo.png" alt="CHEAT OUSSAMA Logo" class="w-10 h-10 object-contain mb-2 drop-shadow-[0_0_14px_rgba(34,197,94,0.35)]">
-        <h1 class="text-base font-extrabold tracking-wide text-white font-['Outfit'] leading-none">CHEAT <span class="text-green-400">OUSSAMA</span></h1>
+      <div class="pt-5 pb-4 flex flex-col items-center justify-center shrink-0">
+        <div class="app-brand-mark">
+          <div class="app-brand-mark-inner">
+            <img src="img/logo.png" alt="CHEAT OUSSAMA Logo">
+          </div>
+        </div>
+        <h1 class="app-brand-name font-['Outfit']">CHEAT <span>OUSSAMA</span><i class="fa-solid fa-key app-brand-key"></i></h1>
+        <p class="app-brand-sub">System Core &amp; Licensing</p>
       </div>
 
       <!-- Account Switcher -->

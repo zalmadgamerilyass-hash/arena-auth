@@ -311,6 +311,95 @@ body {
   color: #4ade80;
 }
 
+/* ================= SIDEBAR BRAND MARK ================= */
+.app-brand-mark {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 11px;
+  padding: 2px;
+  border-radius: 21px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.55), rgba(34, 197, 94, 0.30) 42%, rgba(74, 222, 128, 0.65) 68%, rgba(249, 115, 22, 0.45));
+  box-shadow:
+    0 0 26px rgba(34, 197, 94, 0.20),
+    0 0 60px rgba(34, 197, 94, 0.08);
+  animation: brandFloat 6s ease-in-out infinite;
+}
+
+.app-brand-mark::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 28px;
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.28) 0%, transparent 70%);
+  filter: blur(10px);
+  z-index: -1;
+}
+
+.app-brand-mark-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 19px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: radial-gradient(circle at 50% 32%, #0b1710 0%, #050806 72%);
+}
+
+.app-brand-mark-inner img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 10px rgba(74, 222, 128, 0.35));
+}
+
+@keyframes brandFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+.app-brand-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #ffffff;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow: 0 0 16px rgba(74, 222, 128, 0.35);
+}
+
+.app-brand-name span {
+  color: #4ade80;
+}
+
+.app-brand-key {
+  font-size: 10px;
+  color: #4ade80;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.85));
+}
+
+.app-brand-sub {
+  margin-top: 5px;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #64748b;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-brand-mark {
+    animation: none;
+  }
+}
+
 /* ================= LOGIN EXPERIENCE ================= */
 .login-screen {
   background:
