@@ -6,8 +6,19 @@ let currentAppId = '';
 let appsCache = [];
 let chartInstance = null;
 
+const ADMIN_NAME_KEY = 'blackout_admin_name';
+
 // Initialize on Load
 document.addEventListener('DOMContentLoaded', () => {
+  const savedName = localStorage.getItem(ADMIN_NAME_KEY);
+  const nameDisplay = document.getElementById('adminNameDisplay');
+  if (savedName && nameDisplay) nameDisplay.textContent = savedName;
+
+  document.addEventListener('click', (e) => {
+    const dropdown = document.getElementById('accountDropdown');
+    if (dropdown && !dropdown.contains(e.target)) closeAccountMenu();
+  });
+
   if (!adminToken) {
     showLoginModal();
   } else {

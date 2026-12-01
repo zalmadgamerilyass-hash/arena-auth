@@ -98,8 +98,7 @@ body {
   color: #94a3b8;
   position: relative;
   transition: all 0.2s ease;
-  border-left: 3px solid transparent;
-  border-radius: 0 0.625rem 0.625rem 0;
+  border-radius: 0.5rem;
 }
 
 .nav-item:hover {
@@ -107,13 +106,12 @@ body {
   background-color: rgba(255, 255, 255, 0.04);
 }
 
-/* KeyAuth style active tab with green indicator bar (Image 2) */
+/* KeyAuth-style active tab */
 .nav-item.active {
   color: #ffffff !important;
-  background: #171822 !important;
-  border-left: 3px solid #22c55e !important;
-  border-radius: 0 0.625rem 0.625rem 0 !important;
-  font-weight: 700 !important;
+  background: rgba(34, 197, 94, 0.10) !important;
+  border-radius: 0.5rem !important;
+  font-weight: 600 !important;
 }
 
 .nav-item.active i {
