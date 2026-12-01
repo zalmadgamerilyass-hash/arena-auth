@@ -1,4 +1,4 @@
-# 🤖 Arena & PowerX Discord Bot
+# 🤖 Arena & CheatOussama Discord Bot
 
 Discord bot designed to manage licenses and authenticate users directly through Discord.
 

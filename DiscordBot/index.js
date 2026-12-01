@@ -19,14 +19,14 @@ const CLIENT_ID = process.env.CLIENT_ID;
 const GUILD_ID = process.env.GUILD_ID;
 const ADMIN_ROLE_ID = process.env.ADMIN_ROLE_ID;
 
-// PowerX Auth Server
+// CheatOussama Auth Server
 const API_URL = (process.env.API_BASE_URL || 'https://power-x-auth.up.railway.app/api/bot').replace(/\/+$/, '');
 const BOT_SECRET = process.env.BOT_SECRET || 'zyrex-bot-9f4c2e7a1b8d6f3e5c0a7b4d2f8e1c6a';
 
-// Target Application Config (POWER X)
+// Target Application Config (CHEAT OUSSAMA)
 const TARGET_APP_ID = process.env.APP_ID || 'f6eaab3fe773449a8a2832baa8b46e2d';
 const TARGET_APP_SECRET = process.env.APP_SECRET || '91654ab9b2fa4761bdcdf7fc6cd58d7993eb78fba0ca41f3bf93de05d67a9ed9';
-const TARGET_APP_NAME = process.env.APP_NAME || 'POWER X';
+const TARGET_APP_NAME = process.env.APP_NAME || 'CHEAT OUSSAMA';
 
 // 24/7 Voice Channel
 const VOICE_CHANNEL_ID = process.env.VOICE_CHANNEL_ID || '1564096123117768825';
@@ -40,13 +40,13 @@ let currentApp = {
 let voiceConnection = null;
 
 // Colors
-const COLOR_PRIMARY = 0x8B5CF6; // Purple
+const COLOR_PRIMARY = 0x22C55E; // Green
 const COLOR_SUCCESS = 0x10B981; // Green
 const COLOR_ERROR = 0xEF4444;   // Red
 const COLOR_WARNING = 0xF59E0B; // Orange
 
 console.log('========================================================');
-console.log('⚡ POWER X DISCORD BOT (with 24/7 Voice)');
+console.log('⚡ CHEAT OUSSAMA DISCORD BOT (with 24/7 Voice)');
 console.log(`🔗 Auth Server: ${API_URL}`);
 console.log(`🎯 Target App: ${TARGET_APP_NAME} (${TARGET_APP_ID})`);
 console.log(`🔊 24/7 Voice Channel: ${VOICE_CHANNEL_ID}`);
@@ -158,7 +158,7 @@ function isUserAuthorized(interaction) {
 const commands = [
     new SlashCommandBuilder()
         .setName('genkey')
-        .setDescription('🔑 Generate new license key(s) for POWER X')
+        .setDescription('🔑 Generate new license key(s) for CHEAT OUSSAMA')
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
         .addIntegerOption(opt =>
             opt.setName('days')
@@ -358,7 +358,7 @@ client.on('interactionCreate', async (interaction) => {
                 { name: 'Assigned User', value: targetUser ? `<@${targetUser.id}>` : `<@${interaction.user.id}>`, inline: true },
                 { name: 'License Key(s)', value: keyListFormatted }
             )
-            .setFooter({ text: 'POWER X Security System' })
+            .setFooter({ text: 'CHEAT OUSSAMA Security System' })
             .setTimestamp();
 
         if (customNote) {
@@ -418,7 +418,7 @@ client.on('interactionCreate', async (interaction) => {
                 { name: 'Duration', value: k.durationDays >= 99999 ? 'Lifetime' : `${k.durationDays} Days`, inline: true },
                 { name: 'Application', value: `\`${currentApp.name}\``, inline: true }
             )
-            .setFooter({ text: 'POWER X Security System' })
+            .setFooter({ text: 'CHEAT OUSSAMA Security System' })
             .setTimestamp();
 
         return interaction.editReply({ embeds: [embed] });
@@ -539,7 +539,7 @@ client.on('interactionCreate', async (interaction) => {
 
         const s = res.data.stats;
         const embed = new EmbedBuilder()
-            .setTitle('📊 POWER X Auth Statistics')
+            .setTitle('📊 CHEAT OUSSAMA Auth Statistics')
             .setColor(COLOR_PRIMARY)
             .addFields(
                 { name: '🔑 Total Keys', value: `\`${s.total}\``, inline: true },
@@ -557,18 +557,18 @@ client.on('interactionCreate', async (interaction) => {
     // ==========================================
     if (commandName === 'help') {
         const helpEmbed = new EmbedBuilder()
-            .setTitle('📖 POWER X Auth Bot Commands')
+            .setTitle('📖 CHEAT OUSSAMA Auth Bot Commands')
             .setColor(COLOR_PRIMARY)
             .setDescription(`Connected to **${currentApp.name}**\nManage your license keys directly from Discord.`)
             .addFields(
-                { name: '`/genkey [days] [count] [user] [note]`', value: 'Generate license keys. Automatically attaches them to **POWER X** and sends DM to tagged user.' },
+                { name: '`/genkey [days] [count] [user] [note]`', value: 'Generate license keys. Automatically attaches them to **CHEAT OUSSAMA** and sends DM to tagged user.' },
                 { name: '`/checkkey [key]`', value: 'Check key status, expiration, and HWID.' },
                 { name: '`/resethwid [key]`', value: 'Reset HWID lock for a user/key.' },
                 { name: '`/extendkey [key] [days]`', value: 'Add extra days to an existing key.' },
                 { name: '`/delkey [key]`', value: 'Delete a key permanently.' },
                 { name: '`/stats`', value: 'View total keys, users, and apps statistics.' }
             )
-            .setFooter({ text: 'POWER X Security System' })
+            .setFooter({ text: 'CHEAT OUSSAMA Security System' })
             .setTimestamp();
 
         return interaction.reply({ embeds: [helpEmbed], ephemeral: true });

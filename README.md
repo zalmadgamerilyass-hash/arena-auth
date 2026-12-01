@@ -8,7 +8,7 @@
 
 - 🛡️ **Zero-Dependency C++ Client SDK**: Header-only (`BlackoutAuth.hpp`) using native Windows APIs (`WinHTTP` and `BCrypt`). No `libcurl`, `OpenSSL`, or `vcpkg` required!
 - ⚡ **Lightweight C# Client SDK**: Drop-in .NET class library (`ArenaApp`) with native hardware ID hashing and anti-debugging safeguards.
-- 🎨 **Stealth Dark Admin Dashboard**: Obsidian-dark aesthetic with neon violet/cyan accents, live authentication traffic charts, real-time security alerts, and glassmorphic panels.
+- 🎨 **Stealth Dark Admin Dashboard**: Obsidian-dark aesthetic with neon green/cyan accents, live authentication traffic charts, real-time security alerts, and glassmorphic panels.
 - 🔑 **Flexible License Management**:
   - Bulk key generation (custom prefix, durations: 1d, 7d, 30d, 90d, 365d, or Lifetime, rank levels, notes).
   - One-click copy, bulk export to `.txt`, instant status toggles (Unused, Paused, Banned).

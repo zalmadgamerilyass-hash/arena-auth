@@ -1,8 +1,8 @@
 @echo off
-title POWER X Server
+title CHEAT OUSSAMA Server
 cd /d "%~dp0BlackoutAuth.Server"
 echo =========================================================
-echo             Starting POWER X Server...
+echo             Starting CHEAT OUSSAMA Server...
 echo =========================================================
 dotnet run
 pause

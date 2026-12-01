@@ -97,8 +97,8 @@ namespace BlackoutAuth.Server.Controllers
             {
                 app = new Application
                 {
-                    Name = "PowerXApp",
-                    OwnerId = "OWNER-POWERX",
+                    Name = "CheatOussamaApp",
+                    OwnerId = "OWNER-CHEAT",
                     AdminUsername = "ADMIN",
                     Version = "1.0",
                     IsEnabled = true,
@@ -117,7 +117,7 @@ namespace BlackoutAuth.Server.Controllers
             {
                 var license = new LicenseKey
                 {
-                    Key = CryptoService.GenerateLicenseKey("POWERX"),
+                    Key = CryptoService.GenerateLicenseKey("CHEAT"),
                     AppId = app.Id,
                     DurationDays = durationDays,
                     Level = 1,

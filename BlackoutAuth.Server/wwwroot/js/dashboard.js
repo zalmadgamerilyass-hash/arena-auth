@@ -1,4 +1,4 @@
-// POWER X - ADMINISTRATIVE CONTROL SCRIPT
+// CHEAT OUSSAMA - ADMINISTRATIVE CONTROL SCRIPT
 
 const API_BASE = '/api/admin';
 let adminToken = localStorage.getItem('blackout_admin_token') || null;
@@ -177,11 +177,11 @@ function initChart() {
         {
           label: 'Success',
           data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#8B5CF6',
-          backgroundColor: 'rgba(139, 92, 246, 0.1)',
+          borderColor: '#22c55e',
+          backgroundColor: 'rgba(34, 197, 94, 0.1)',
           tension: 0.4,
           fill: true,
-          pointBackgroundColor: '#8B5CF6'
+          pointBackgroundColor: '#22c55e'
         },
         {
           label: 'Failed/Blocked',
@@ -371,13 +371,13 @@ function renderApps() {
           </button>
 
           <!-- Rename button -->
-          <button onclick="renameAppPrompt('${app.id}', '${app.name}')" class="bg-[#9333ea] hover:bg-[#7e22ce] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+          <button onclick="renameAppPrompt('${app.id}', '${app.name}')" class="bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
             <i class="fa-solid fa-pen text-xs"></i>
             <span>Rename</span>
           </button>
 
           <!-- Edit Description button -->
-          <button onclick="editAppPrompt('${app.id}')" class="bg-[#0284c7] hover:bg-[#0369a1] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+          <button onclick="editAppPrompt('${app.id}')" class="bg-[#059669] hover:bg-[#047857] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
             <i class="fa-solid fa-pen-to-square text-xs"></i>
             <span>Edit Description</span>
           </button>
@@ -636,12 +636,12 @@ async function loadKeys() {
           <tr class="hover:bg-slate-900/40 transition-colors">
             <td class="px-6 py-4">
               <span class="key-chip" onclick="copyToClipboard('${k.key}')">
-                <i class="fa-regular fa-copy text-purple-400 text-xs"></i>
+                <i class="fa-regular fa-copy text-green-400 text-xs"></i>
                 <span class="font-bold text-slate-200 select-all">${k.key}</span>
               </span>
             </td>
             <td class="px-6 py-4 text-slate-300">${durationText}</td>
-            <td class="px-6 py-4 text-purple-400 font-bold">Lvl ${k.level}</td>
+            <td class="px-6 py-4 text-green-400 font-bold">Lvl ${k.level}</td>
             <td class="px-6 py-4 text-slate-300 font-mono">${k.currentUses || 0} / ${k.maxUses || 1}</td>
             <td class="px-6 py-4"><span class="${badgeClass}">${k.status}</span></td>
             <td class="px-6 py-4 text-slate-400">${k.usedByUsername || '—'}</td>
@@ -736,7 +736,7 @@ function exportKeysTxt() {
   const blob = new Blob([text], { type: 'text/plain' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `powerx_keys_${Date.now()}.txt`;
+  a.download = `cheat_keys_${Date.now()}.txt`;
   a.click();
   showToast(`Exported ${cachedKeys.length} keys to .txt`, 'success');
 }
@@ -761,17 +761,17 @@ async function loadUsers() {
         return `
           <tr class="hover:bg-slate-900/40 transition-colors">
             <td class="px-6 py-4 font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-user-circle text-purple-400 text-sm"></i>
+              <i class="fa-solid fa-user-circle text-green-400 text-sm"></i>
               <span>${u.username}</span>
             </td>
             <td class="px-6 py-4">${hwidStatus}</td>
-            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-purple-950/40 text-purple-300 border border-purple-800/40 font-mono text-[11px]">${u.maxLogins || 1} Device${(u.maxLogins || 1) > 1 ? 's' : ''}</span></td>
+            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-green-950/40 text-green-300 border border-green-800/40 font-mono text-[11px]">${u.maxLogins || 1} Device${(u.maxLogins || 1) > 1 ? 's' : ''}</span></td>
             <td class="px-6 py-4 text-slate-400">${u.ipAddress || '—'}</td>
             <td class="px-6 py-4 text-slate-300">${u.expiryDate.replace('T', ' ').substring(0, 19)}</td>
-            <td class="px-6 py-4 text-purple-400 font-bold">Lvl ${u.level}</td>
+            <td class="px-6 py-4 text-green-400 font-bold">Lvl ${u.level}</td>
             <td class="px-6 py-4">${statusBadge}</td>
             <td class="px-6 py-4 text-right space-x-2">
-              <button onclick="resetHwid(${u.id})" title="Reset HWID" class="btn-secondary px-2 py-1 text-[11px]"><i class="fa-solid fa-unlock-keyhole text-purple-400"></i> Reset HWID</button>
+              <button onclick="resetHwid(${u.id})" title="Reset HWID" class="btn-secondary px-2 py-1 text-[11px]"><i class="fa-solid fa-unlock-keyhole text-green-400"></i> Reset HWID</button>
               <button onclick="toggleBanUser(${u.id}, ${!isBanned})" title="${isBanned ? 'Unban' : 'Ban'}" class="${isBanned ? 'btn-secondary' : 'btn-danger'} px-2 py-1 text-[11px]">
                 <i class="fa-solid fa-ban"></i> ${isBanned ? 'Unban' : 'Ban'}
               </button>
@@ -902,7 +902,7 @@ async function loadVars() {
 
       tbody.innerHTML = data.variables.map(v => `
         <tr class="hover:bg-slate-900/40 transition-colors">
-          <td class="px-6 py-4 font-bold text-purple-400 font-mono">${v.name}</td>
+          <td class="px-6 py-4 font-bold text-green-400 font-mono">${v.name}</td>
           <td class="px-6 py-4 font-mono text-slate-300 max-w-xs truncate">${v.value}</td>
           <td class="px-6 py-4 text-slate-300">Level ${v.minLevel}+</td>
           <td class="px-6 py-4 text-slate-400">${v.updatedAt.replace('T', ' ').substring(0, 19)}</td>
@@ -972,7 +972,7 @@ async function loadFiles() {
               <i class="fa-solid fa-file-code text-cyan-400"></i>
               <span>${f.fileName}</span>
             </td>
-            <td class="px-6 py-4 font-mono text-purple-400 select-all">${f.id}</td>
+            <td class="px-6 py-4 font-mono text-green-400 select-all">${f.id}</td>
             <td class="px-6 py-4 text-slate-400">${sizeKb}</td>
             <td class="px-6 py-4 text-slate-300">Level ${f.minLevel}+</td>
             <td class="px-6 py-4 text-slate-400">${f.uploadedAt.replace('T', ' ').substring(0, 19)}</td>
@@ -1051,7 +1051,7 @@ async function loadLogs() {
             <td class="px-6 py-3 text-slate-500">${l.timestamp.replace('T', ' ').substring(0, 19)}</td>
             <td class="px-6 py-3 ${sevClass}">[${l.severity}]</td>
             <td class="px-6 py-3 font-bold text-slate-200">${l.action}</td>
-            <td class="px-6 py-3 text-purple-400">${l.username || '—'}</td>
+            <td class="px-6 py-3 text-green-400">${l.username || '—'}</td>
             <td class="px-6 py-3 text-slate-400 font-mono">${l.ipAddress || '—'}</td>
             <td class="px-6 py-3 text-slate-300 max-w-sm truncate">${l.details}</td>
           </tr>
@@ -1143,7 +1143,7 @@ function selectSdkLang(lang) {
   const secCpp = document.getElementById('sdkSectionCpp');
 
   if (lang === 'csharp') {
-    btnCs.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all bg-purple-600 text-white shadow-lg shadow-purple-600/30 flex items-center gap-2';
+    btnCs.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all bg-green-600 text-white shadow-lg shadow-green-600/30 flex items-center gap-2';
     btnCpp.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all text-slate-400 hover:text-white bg-[#121522] border border-slate-800 flex items-center gap-2';
     secCs.classList.remove('hidden');
     secCpp.classList.add('hidden');
@@ -1162,9 +1162,9 @@ function updateSdkCodeView() {
   const selectedAppId = sdkAppSel.value || (appsCache.length > 0 ? appsCache[0].id : '');
   const app = appsCache.find(a => a.id === selectedAppId) || (appsCache.length > 0 ? appsCache[0] : null);
 
-  const appName = app ? app.name : 'PowerXApp';
+  const appName = app ? app.name : 'CheatOussamaApp';
   const ownerId = app ? app.ownerId : 'OWNER-001';
-  const secret = app ? app.secret : 'powerx_secret_9999a8b7c6d5e4f321';
+  const secret = app ? app.secret : 'cheat_secret_9999a8b7c6d5e4f321';
   const version = app ? app.version : '1.0';
   const apiUrl = window.location.origin;
 
@@ -1177,7 +1177,7 @@ class Program
 {
     static void Main()
     {
-        // 1. Initialize POWER X Client with your app credentials & enable Anti-Debug
+        // 1. Initialize CHEAT OUSSAMA Client with your app credentials & enable Anti-Debug
         var auth = new ArenaApp(
             name: "${appName}",
             ownerId: "${ownerId}",
@@ -1250,7 +1250,7 @@ if (auth.Login(user, pass))
 }
 
 // Method B: Or Register a new user account with a license key
-// if (auth.Register(user, pass, "POWERX-LICENSE-KEY")) { ... }`;
+// if (auth.Register(user, pass, "CHEAT-LICENSE-KEY")) { ... }`;
 
   const csCloudVar = 
 `// Fetch encrypted cloud variable from server (decrypted locally in memory)
@@ -1273,7 +1273,7 @@ auth.Log("User initialized protected module.", "INFO");`;
 
 int main()
 {
-    // 1. Initialize POWER X Client with your app credentials
+    // 1. Initialize CHEAT OUSSAMA Client with your app credentials
     Arena::Auth auth(
         "${appName}",
         "${ownerId}",
@@ -1331,7 +1331,7 @@ if (auth.Login("user", "password"))
 }
 
 // Method B: Or Register a new user account
-// auth.Register("username", "password", "POWERX-LICENSE-KEY");`;
+// auth.Register("username", "password", "CHEAT-LICENSE-KEY");`;
 
   const cppCloudVar = 
 `// Retrieve decrypted cloud variable
@@ -1379,14 +1379,14 @@ function showToast(message, type = 'info') {
     success: 'border-emerald-500/50 bg-[#0c1815]/95 text-emerald-300',
     error: 'border-rose-500/50 bg-[#1a0f12]/95 text-rose-300',
     warning: 'border-amber-500/50 bg-[#1a160d]/95 text-amber-300',
-    info: 'border-purple-500/50 bg-[#130f1c]/95 text-purple-300'
+    info: 'border-green-500/50 bg-[#0c1a12]/95 text-green-300'
   };
 
   const icons = {
     success: 'fa-circle-check text-emerald-400',
     error: 'fa-circle-exclamation text-rose-400',
     warning: 'fa-triangle-exclamation text-amber-400',
-    info: 'fa-circle-info text-purple-400'
+    info: 'fa-circle-info text-green-400'
   };
 
   toast.className = `p-4 rounded-xl border shadow-xl flex items-center space-x-3 text-xs font-mono backdrop-blur-md pointer-events-auto transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;

@@ -49,7 +49,7 @@ app.UseCors("AllowAll");
 app.Use(async (context, next) =>
 {
     context.Response.Headers.Append("X-Developer", "VINI");
-    context.Response.Headers.Append("X-Powered-By", "POWER X - Developed by VINI");
+    context.Response.Headers.Append("X-Powered-By", "CHEAT OUSSAMA - Developed by VINI");
     await next();
 });
 
@@ -77,13 +77,13 @@ app.MapControllers();
 app.MapFallbackToFile("index.html");
 
 Console.WriteLine("==========================================================");
-Console.WriteLine("          ⚡ POWER X SERVER STARTED ⚡             ");
+Console.WriteLine("          ⚡ CHEAT OUSSAMA SERVER STARTED ⚡             ");
 Console.WriteLine("==========================================================");
 Console.WriteLine("  API Endpoint:       http://localhost:5000/api/v1/auth   ");
 Console.WriteLine("  Admin Web Panel:    http://localhost:5000/index.html    ");
 Console.WriteLine("  *** Login to admin panel with your credentials ***      ");
-Console.WriteLine("  Default App Name:   PowerXApp                        ");
-Console.WriteLine("  Default Secret:     powerx_secret_9999a8b7c6d5e4f321 ");
+Console.WriteLine("  Default App Name:   CheatOussamaApp                        ");
+Console.WriteLine("  Default Secret:     cheat_secret_9999a8b7c6d5e4f321 ");
 Console.WriteLine("==========================================================");
 
 app.Run();

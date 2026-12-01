@@ -46,14 +46,31 @@ namespace BlackoutAuth.Server.Data
             context.Database.EnsureCreated();
 
             // --- Seed 3 Admin Users ---
+            // Migrate the legacy default admin account and its applications to the new brand
+            var legacyAdmin = context.Admins.FirstOrDefault(a => a.Username == "POWER X");
+            if (legacyAdmin != null)
+            {
+                string migrationSalt = Guid.NewGuid().ToString("N");
+                legacyAdmin.Username = "CHEAT OUSSAMA";
+                legacyAdmin.PasswordHash = HashPassword("CHEAT OUSSAMA", migrationSalt);
+                legacyAdmin.Salt = migrationSalt;
+
+                foreach (var legacyApp in context.Applications.Where(a => a.AdminUsername == "POWER X"))
+                {
+                    legacyApp.AdminUsername = "CHEAT OUSSAMA";
+                }
+
+                context.SaveChanges();
+            }
+
             // SINZO (password: 111)
-            if (!context.Admins.Any(a => a.Username == "POWER X"))
+            if (!context.Admins.Any(a => a.Username == "CHEAT OUSSAMA"))
             {
                 string salt = Guid.NewGuid().ToString("N");
-                string hash = HashPassword("POWER X", salt);
+                string hash = HashPassword("CHEAT OUSSAMA", salt);
                 context.Admins.Add(new AdminUser
                 {
-                    Username = "POWER X",
+                    Username = "CHEAT OUSSAMA",
                     PasswordHash = hash,
                     Salt = salt,
                     CreatedAt = DateTime.UtcNow

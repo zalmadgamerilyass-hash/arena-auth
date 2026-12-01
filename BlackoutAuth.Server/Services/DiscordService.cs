@@ -10,7 +10,7 @@ namespace BlackoutAuth.Server.Services
     {
         private static readonly HttpClient _httpClient = new HttpClient();
 
-        public static async Task SendAlertAsync(string? webhookUrl, string title, string description, int colorHex = 0x8B5CF6)
+        public static async Task SendAlertAsync(string? webhookUrl, string title, string description, int colorHex = 0x22C55E)
         {
             if (string.IsNullOrWhiteSpace(webhookUrl) || !webhookUrl.StartsWith("http", StringComparison.OrdinalIgnoreCase))
                 return;
