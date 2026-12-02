@@ -99,6 +99,87 @@ function initLoginParticles() {
   loop();
 }
 
+// Floating embers across the dashboard shell
+function initAppParticles() {
+  const canvas = document.getElementById('appParticles');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const palette = [
+    [74, 222, 128],
+    [34, 197, 94],
+    [251, 146, 60],
+    [168, 85, 247],
+    [255, 255, 255]
+  ];
+  let width = 0;
+  let height = 0;
+  let particles = [];
+
+  const makeParticle = (initial = false) => {
+    const color = palette[Math.floor(Math.random() * palette.length)];
+    return {
+      x: Math.random() * width,
+      y: initial ? Math.random() * height : height + Math.random() * 40,
+      radius: 0.4 + Math.random() * 2.2,
+      vx: (Math.random() - 0.5) * 0.18,
+      vy: -(0.06 + Math.random() * 0.28),
+      baseAlpha: 0.12 + Math.random() * 0.55,
+      phase: Math.random() * Math.PI * 2,
+      color
+    };
+  };
+
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = canvas.clientWidth || window.innerWidth;
+    height = canvas.clientHeight || window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.max(42, Math.min(120, Math.round((width * height) / 22000)));
+    particles = Array.from({ length: count }, () => makeParticle(true));
+  };
+
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    ctx.globalCompositeOperation = 'lighter';
+
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.phase += 0.01;
+
+      if (p.y < -12) Object.assign(p, makeParticle(false));
+      if (p.x < -12) p.x = width + 12;
+      if (p.x > width + 12) p.x = -12;
+
+      const alpha = Math.max(0, p.baseAlpha * (0.55 + 0.45 * Math.sin(p.phase)));
+      ctx.beginPath();
+      ctx.fillStyle = `rgba(${p.color[0]}, ${p.color[1]}, ${p.color[2]}, ${alpha.toFixed(3)})`;
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  };
+
+  resize();
+  window.addEventListener('resize', resize);
+
+  if (reduceMotion) {
+    draw();
+    return;
+  }
+
+  const loop = () => {
+    const modal = document.getElementById('loginModal');
+    if (!modal || modal.classList.contains('hidden')) draw();
+    requestAnimationFrame(loop);
+  };
+  loop();
+}
+
 // Initialize on Load
 document.addEventListener('DOMContentLoaded', () => {
   const savedName = localStorage.getItem(ADMIN_NAME_KEY);
@@ -106,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (savedName && nameDisplay) nameDisplay.textContent = savedName;
   applyAdminTabVisibility();
   initLoginParticles();
+  initAppParticles();
 
   document.addEventListener('click', (e) => {
     const dropdown = document.getElementById('accountDropdown');

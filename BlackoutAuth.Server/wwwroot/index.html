@@ -14,9 +14,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3.2">
+  <link rel="stylesheet" href="css/style.css?v=3.3">
 </head>
 <body class="bg-[#07080B] text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-green-600 selection:text-white relative">
+
+  <!-- APP COSMIC BACKGROUND -->
+  <div class="app-cosmos" aria-hidden="true">
+    <div class="cosmos-orb cosmos-orb-1"></div>
+    <div class="cosmos-orb cosmos-orb-2"></div>
+    <div class="cosmos-orb cosmos-orb-3"></div>
+    <div class="cosmos-orb cosmos-orb-4"></div>
+    <div class="cosmos-orb cosmos-orb-5"></div>
+    <canvas id="appParticles" class="app-particles"></canvas>
+    <div class="cosmos-grid"></div>
+    <div class="cosmos-vignette"></div>
+  </div>
 
   <!-- SITE BACKGROUND LOGO WATERMARK -->
   <div class="site-bg-watermark" aria-hidden="true">
@@ -109,10 +121,10 @@
   </div>
 
   <!-- MAIN APP CONTAINER -->
-  <div class="flex h-screen overflow-hidden relative z-10">
+  <div id="mainApp" class="app-shell flex h-screen overflow-hidden relative z-10">
     
     <!-- SIDEBAR -->
-    <aside class="w-64 bg-[#090a0d] border-r border-[#1a1c22] flex flex-col shrink-0 relative z-20">
+    <aside class="app-sidebar w-64 bg-[#090a0d] border-r border-[#1a1c22] flex flex-col shrink-0 relative z-20">
       <!-- Brand -->
       <div class="pt-5 pb-4 flex flex-col items-center justify-center shrink-0">
         <div class="app-brand-mark">
@@ -126,11 +138,11 @@
 
       <!-- Account Switcher -->
       <div id="accountDropdown" class="px-3 pb-4 relative shrink-0">
-        <button onclick="toggleAccountMenu(event)" class="w-full flex items-center justify-between gap-2 bg-[#111214] hover:bg-[#15171a] border border-[#22242a] rounded-lg px-3 py-2.5 transition-colors">
+        <button onclick="toggleAccountMenu(event)" class="account-switch w-full flex items-center justify-between gap-2 bg-[#111214] hover:bg-[#15171a] border border-[#22242a] rounded-lg px-3 py-2.5 transition-colors">
           <span id="adminNameDisplay" class="text-[13px] font-medium text-slate-200 truncate">admin</span>
           <i class="fa-solid fa-chevron-down text-[9px] text-slate-500"></i>
         </button>
-        <div id="accountMenu" class="hidden absolute left-3 right-3 top-full mt-1 z-30 bg-[#131519] border border-[#24272e] rounded-lg shadow-2xl overflow-hidden">
+        <div id="accountMenu" class="account-menu hidden absolute left-3 right-3 top-full mt-1 z-30 bg-[#131519] border border-[#24272e] rounded-lg shadow-2xl overflow-hidden">
           <button onclick="switchTab('settings'); closeAccountMenu();" class="w-full text-left px-3 py-2.5 text-[11px] text-slate-300 hover:bg-white/5 flex items-center gap-2 transition-colors">
             <i class="fa-solid fa-gear w-4 text-center text-[10px]"></i> Settings
           </button>
@@ -177,7 +189,7 @@
       </nav>
 
       <!-- Bottom Navigation -->
-      <div class="px-3 pt-2 pb-1 border-t border-[#1a1c22] space-y-0.5 shrink-0">
+      <div class="sidebar-bottom px-3 pt-2 pb-1 border-t border-[#1a1c22] space-y-0.5 shrink-0">
         <button onclick="switchTab('allusers')" class="nav-item hidden w-full flex items-center gap-3 px-3 py-3 rounded-lg text-[13px] font-medium transition-all" data-tab="allusers">
           <i class="fa-solid fa-user-shield w-5 text-center text-[13px]"></i>
           <span>All Users</span>
@@ -200,24 +212,24 @@
     </aside>
 
     <!-- CONTENT WRAPPER -->
-    <div class="flex-1 flex flex-col h-screen overflow-hidden">
+    <div class="app-content flex-1 flex flex-col h-screen overflow-hidden">
       
       <!-- TOPBAR -->
-      <header class="h-20 bg-[#0a0c12]/70 backdrop-blur-md border-b border-slate-800/80 px-8 flex items-center justify-between shrink-0">
+      <header class="app-topbar h-20 bg-[#0a0c12]/70 backdrop-blur-md border-b border-slate-800/80 px-8 flex items-center justify-between shrink-0">
         <div class="flex items-center space-x-4">
           <h2 id="pageTitle" class="text-xl font-bold text-white font-['Outfit']">Dashboard Overview</h2>
-          <span class="text-xs font-mono text-green-400 px-2.5 py-1 bg-green-950/40 rounded-full border border-green-800/50">v1.0.0</span>
+          <span class="version-pill text-xs font-mono text-green-400 px-2.5 py-1 bg-green-950/40 rounded-full border border-green-800/50">v1.0.0</span>
         </div>
 
         <div class="flex items-center space-x-4">
           <!-- Guide / How It Works Button -->
-          <button onclick="openWalkthroughModal()" class="px-3.5 py-2 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/40 text-green-300 transition-all text-xs font-mono flex items-center space-x-2 shadow-sm">
+          <button onclick="openWalkthroughModal()" class="top-pill top-pill-green px-3.5 py-2 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/40 text-green-300 transition-all text-xs font-mono flex items-center space-x-2 shadow-sm">
             <i class="fa-solid fa-graduation-cap text-green-400"></i>
             <span>How It Works & Steps</span>
           </button>
 
           <!-- Application Filter Selector -->
-          <div class="flex items-center space-x-2 bg-[#121520] border border-slate-800 px-3 py-1.5 rounded-xl">
+          <div class="top-select flex items-center space-x-2 bg-[#121520] border border-slate-800 px-3 py-1.5 rounded-xl">
             <i class="fa-solid fa-cube text-xs text-green-400"></i>
             <span class="text-xs text-slate-400 font-mono">App:</span>
             <select id="appSelector" onchange="onAppFilterChange()" class="bg-transparent text-xs font-mono text-white focus:outline-none cursor-pointer">
@@ -225,7 +237,7 @@
             </select>
           </div>
 
-          <button onclick="refreshData()" class="p-2.5 rounded-xl bg-[#121520] border border-slate-800 text-slate-300 hover:text-white hover:border-green-500/50 transition-all text-xs font-mono flex items-center space-x-2">
+          <button onclick="refreshData()" class="top-pill top-pill-plain p-2.5 rounded-xl bg-[#121520] border border-slate-800 text-slate-300 hover:text-white hover:border-green-500/50 transition-all text-xs font-mono flex items-center space-x-2">
             <i class="fa-solid fa-arrows-rotate" id="refreshIcon"></i>
             <span>Refresh</span>
           </button>
@@ -233,13 +245,13 @@
       </header>
 
       <!-- TAB CONTENTS -->
-      <main class="flex-1 overflow-y-auto p-8 relative">
+      <main class="app-main flex-1 overflow-y-auto p-8 relative">
         
         <!-- ================= TAB: DASHBOARD ================= -->
         <div id="tab-dashboard" class="tab-pane active space-y-6">
           
           <!-- Breadcrumb & Subscription Banner (Image 1 Style) -->
-          <div class="flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 gap-2 pb-1 border-b border-slate-800/60">
+          <div class="sub-banner flex flex-wrap items-center justify-between text-xs font-mono text-slate-400 gap-2 pb-1 border-b border-slate-800/60">
             <div class="flex items-center space-x-2">
               <span class="flex items-center gap-1.5"><i class="fa-solid fa-house text-slate-400 text-[11px]"></i> Dashboard</span>
               <span class="text-slate-600">&raquo;</span>
@@ -256,29 +268,30 @@
           </div>
 
           <!-- Top Stats Row (4 Metric Cards matching KeyAuth Image 1) -->
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div class="p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
-              <div class="text-3xl font-extrabold text-white font-['Outfit']" id="statTotalUsers">0</div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <div class="stat-card stat-green p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
+              <div class="stat-value text-3xl font-extrabold text-white font-['Outfit']" id="statTotalUsers">0</div>
               <div class="text-xs text-slate-400 font-medium mt-1">Total Users</div>
             </div>
-            <div class="p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
-              <div class="text-3xl font-extrabold text-white font-['Outfit']" id="statUnusedKeys">0</div>
+            <div class="stat-card stat-violet p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
+              <div class="stat-value text-3xl font-extrabold text-white font-['Outfit']" id="statUnusedKeys">0</div>
               <div class="text-xs text-slate-400 font-medium mt-1">Available Licenses</div>
             </div>
-            <div class="p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
-              <div class="text-3xl font-extrabold text-white font-['Outfit']" id="statLoginsToday">0</div>
+            <div class="stat-card stat-violet stat-violet-alt p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
+              <div class="stat-value text-3xl font-extrabold text-white font-['Outfit']" id="statLoginsToday">0</div>
               <div class="text-xs text-slate-400 font-medium mt-1">Logins Today</div>
             </div>
-            <div class="p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
-              <div class="text-3xl font-extrabold text-white font-['Outfit']" id="statSecurityAlerts">0</div>
+            <div class="stat-card stat-orange p-5 rounded-xl bg-[#0e1017] border border-[#1b1e2a] text-center shadow-lg">
+              <div class="stat-value text-3xl font-extrabold text-white font-['Outfit']" id="statSecurityAlerts">0</div>
               <div class="text-xs text-slate-400 font-medium mt-1">Security Alerts</div>
             </div>
           </div>
 
           <!-- CHART & ACTIVITY (KeyAuth Sleek Panels) -->
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            <div class="lg:col-span-2 p-6 rounded-xl bg-[#0e1017] border border-[#1b1e2a] shadow-lg">
-              <div class="flex items-center justify-between mb-6">
+            <div class="chart-panel lg:col-span-2 p-6 rounded-xl bg-[#0e1017] border border-[#1b1e2a] shadow-lg">
+              <img src="img/logo.png" alt="" class="chart-watermark" aria-hidden="true">
+              <div class="relative z-[2] flex items-center justify-between mb-4">
                 <div>
                   <h3 class="font-bold text-white text-base">Authentication Activity (7 Days)</h3>
                   <p class="text-xs text-slate-400 mt-0.5 font-mono">Real-time auth traffic stream</p>
@@ -292,29 +305,29 @@
                   </span>
                 </div>
               </div>
-              <div class="h-64">
+              <div class="relative z-[2] h-56">
                 <canvas id="authChart"></canvas>
               </div>
             </div>
 
             <!-- QUICK ACTIONS / APP STATS -->
-            <div class="p-6 rounded-xl bg-[#0e1017] border border-[#1b1e2a] shadow-lg flex flex-col justify-between">
+            <div class="quick-panel p-6 rounded-xl bg-[#0e1017] border border-[#1b1e2a] shadow-lg flex flex-col justify-between">
               <div>
                 <h3 class="font-bold text-white text-base mb-1">Quick Actions</h3>
                 <p class="text-xs text-slate-400 font-mono mb-4">Fast generator & security triggers</p>
 
                 <div class="space-y-3">
-                  <button onclick="switchTab('keys'); openKeyModal();" class="w-full py-3 px-4 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/30 text-green-300 font-mono text-xs flex items-center justify-between transition-all">
+                  <button onclick="switchTab('keys'); openKeyModal();" class="quick-action w-full py-3 px-4 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/30 text-green-300 font-mono text-xs flex items-center justify-between transition-all">
                     <span class="flex items-center gap-2"><i class="fa-solid fa-plus text-green-400"></i> Generate Licenses</span>
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                   </button>
 
-                  <button onclick="switchTab('apps'); openAppModal();" class="w-full py-3 px-4 rounded-xl bg-[#16a34a]/20 hover:bg-[#16a34a]/30 border border-[#16a34a]/30 text-green-300 font-mono text-xs flex items-center justify-between transition-all">
+                  <button onclick="switchTab('apps'); openAppModal();" class="quick-action w-full py-3 px-4 rounded-xl bg-[#16a34a]/20 hover:bg-[#16a34a]/30 border border-[#16a34a]/30 text-green-300 font-mono text-xs flex items-center justify-between transition-all">
                     <span class="flex items-center gap-2"><i class="fa-solid fa-folder-plus text-green-400"></i> Create New Application</span>
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                   </button>
 
-                  <button onclick="switchTab('apps');" class="w-full py-3 px-4 rounded-xl bg-[#13151f] hover:bg-[#1a1d2b] border border-[#202332] text-slate-300 font-mono text-xs flex items-center justify-between transition-all">
+                  <button onclick="switchTab('apps');" class="quick-action quick-action-neutral w-full py-3 px-4 rounded-xl bg-[#13151f] hover:bg-[#1a1d2b] border border-[#202332] text-slate-300 font-mono text-xs flex items-center justify-between transition-all">
                     <span class="flex items-center gap-2"><i class="fa-solid fa-cubes text-green-400"></i> Manage Applications</span>
                     <i class="fa-solid fa-chevron-right text-[10px]"></i>
                   </button>
@@ -322,7 +335,7 @@
               </div>
 
               <!-- SDK Integration Info -->
-              <div class="mt-6 p-4 rounded-xl bg-[#13151f] border border-[#202332]">
+              <div class="sdk-box mt-6 p-4 rounded-xl bg-[#13151f] border border-[#202332]">
                 <p class="text-[11px] font-mono text-green-400 font-semibold uppercase mb-1">C# & C++ Ready</p>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   SDK headers and pre-built binaries are ready for 1-minute drop-in integration into your loader or tool.
@@ -1493,6 +1506,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
 
   <!-- Application Logic -->
-  <script src="js/dashboard.js?v=2.9"></script>
+  <script src="js/dashboard.js?v=3.0"></script>
 </body>
 </html>
