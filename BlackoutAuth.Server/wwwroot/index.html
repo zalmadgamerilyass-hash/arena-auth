@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CHEAT OUSSAMA — Secure Licensing & Identity Control</title>
+  <title>CHEAT OUSSAMA â€” Secure Licensing & Identity Control</title>
   <!-- Tailwind CSS & Icons -->
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=3.5">
+  <link rel="stylesheet" href="css/style.css?v=3.7">
 </head>
 <body class="bg-[#07080B] text-slate-200 font-sans antialiased overflow-x-hidden selection:bg-green-600 selection:text-white relative">
 
@@ -136,20 +136,13 @@
         <p class="app-brand-sub">System Core &amp; Licensing</p>
       </div>
 
-      <!-- Account Switcher -->
-      <div id="accountDropdown" class="px-3 pb-4 relative shrink-0">
-        <button onclick="toggleAccountMenu(event)" class="account-switch w-full flex items-center justify-between gap-2 bg-[#111214] hover:bg-[#15171a] border border-[#22242a] rounded-lg px-3 py-2.5 transition-colors">
-          <span id="adminNameDisplay" class="text-[13px] font-medium text-slate-200 truncate">admin</span>
-          <i class="fa-solid fa-chevron-down text-[9px] text-slate-500"></i>
+      <!-- Application Switcher -->
+      <div id="sidebarAppSwitcher" class="px-3 pb-4 relative shrink-0">
+        <button onclick="toggleAppSwitcher(event)" class="app-switcher w-full flex items-center justify-between gap-2 rounded-xl px-3 py-2.5 transition-colors">
+          <span id="appSwitcherLabel" class="text-[13px] font-medium text-slate-200 truncate">All Applications</span>
+          <i id="appSwitcherChevron" class="fa-solid fa-chevron-down text-[9px] text-slate-500 transition-transform"></i>
         </button>
-        <div id="accountMenu" class="account-menu hidden absolute left-3 right-3 top-full mt-1 z-30 bg-[#131519] border border-[#24272e] rounded-lg shadow-2xl overflow-hidden">
-          <button onclick="switchTab('settings'); closeAccountMenu();" class="w-full text-left px-3 py-2.5 text-[11px] text-slate-300 hover:bg-white/5 flex items-center gap-2 transition-colors">
-            <i class="fa-solid fa-gear w-4 text-center text-[10px]"></i> Settings
-          </button>
-          <button onclick="logout()" class="w-full text-left px-3 py-2.5 text-[11px] text-rose-400 hover:bg-rose-500/10 flex items-center gap-2 transition-colors">
-            <i class="fa-solid fa-right-from-bracket w-4 text-center text-[10px]"></i> Logout
-          </button>
-        </div>
+        <div id="appSwitcherMenu" class="app-switcher-menu hidden absolute left-3 right-3 top-full mt-1 z-30 rounded-xl"></div>
       </div>
 
       <!-- Navigation Links -->
@@ -202,6 +195,11 @@
           <i class="fa-solid fa-circle-info w-5 text-center text-[13px]"></i>
           <span>Resources</span>
         </button>
+        <div class="sidebar-bottom-divider" aria-hidden="true"></div>
+        <button onclick="logout()" class="nav-item nav-logout w-full flex items-center gap-3 px-3 py-3 rounded-lg text-[13px] font-medium transition-all">
+          <i class="fa-solid fa-right-from-bracket w-5 text-center text-[13px]"></i>
+          <span>Logout</span>
+        </button>
       </div>
 
       <!-- Developer Credit (kept for the anti-skid check) -->
@@ -222,6 +220,12 @@
         </div>
 
         <div class="flex items-center space-x-4">
+          <!-- Signed-in Admin -->
+          <div class="top-admin flex items-center space-x-2 bg-[#121520] border border-slate-800 px-3 py-1.5 rounded-xl">
+            <i class="fa-solid fa-user-shield text-xs text-green-400"></i>
+            <span id="adminNameDisplay" class="text-xs font-mono text-slate-200 max-w-[150px] truncate">admin</span>
+          </div>
+
           <!-- Guide / How It Works Button -->
           <button onclick="openWalkthroughModal()" class="top-pill top-pill-green px-3.5 py-2 rounded-xl bg-green-600/20 hover:bg-green-600/30 border border-green-500/40 text-green-300 transition-all text-xs font-mono flex items-center space-x-2 shadow-sm">
             <i class="fa-solid fa-graduation-cap text-green-400"></i>
@@ -428,7 +432,7 @@
                 <div class="p-3.5 rounded-xl bg-[#13151f] border border-[#1f2230] flex items-center justify-between">
                   <div class="overflow-hidden pr-2">
                     <span class="block text-[10px] font-mono uppercase text-slate-400 tracking-wider">Application Secret</span>
-                    <span id="credAppSecret" class="text-xs font-mono text-slate-300 truncate block mt-0.5">••••••••••••••••••••••••••••••••</span>
+                    <span id="credAppSecret" class="text-xs font-mono text-slate-300 truncate block mt-0.5">â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢</span>
                   </div>
                   <button onclick="copyElementText('credAppSecret')" class="text-slate-400 hover:text-white p-1.5 transition-colors" title="Copy"><i class="fa-regular fa-copy text-sm"></i></button>
                 </div>
@@ -842,19 +846,19 @@
           <div id="sdkSectionCSharp" class="space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 1 — Include Library</span>
+                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 1 â€” Include Library</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Reference <code>ArenaAuth.SDK.CSharp.dll</code> or add <code>ArenaApp.cs</code> directly into your C# project.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 2 — Initialize</span>
+                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 2 â€” Initialize</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Create <code>new ArenaApp(...)</code> with your App Name, Owner ID, and Secret below.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 3 — Protect & Run</span>
+                <span class="text-green-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 3 â€” Protect & Run</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Call <code>auth.LicenseOnly("KEY")</code> or <code>auth.Login(user, pass)</code> to authorize user sessions!
                 </p>
@@ -905,19 +909,19 @@
           <div id="sdkSectionCpp" class="hidden space-y-6">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 1 — Zero Dependencies</span>
+                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 1 â€” Zero Dependencies</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Drop <code>ArenaAuth.hpp</code> into your C++ project. No curl or OpenSSL needed! Uses native Windows <code>WinHTTP</code> & <code>BCrypt</code>.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 2 — Handshake</span>
+                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 2 â€” Handshake</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Initialize <code>Arena::Auth app(...)</code> with your App credentials below and call <code>app.Init()</code>.
                 </p>
               </div>
               <div class="p-4 rounded-xl bg-[#0f121d] border border-slate-800">
-                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 3 — Protect & Compile</span>
+                <span class="text-cyan-400 font-mono font-bold text-xs uppercase tracking-wider block mb-1">Step 3 â€” Protect & Compile</span>
                 <p class="text-xs text-slate-400 leading-relaxed">
                   Call <code>app.LicenseOnly("KEY")</code>. Compiles immediately in Visual Studio 2022 (x64 / x86).
                 </p>
@@ -1137,7 +1141,7 @@
             <i class="fa-solid fa-graduation-cap"></i>
           </div>
           <div>
-            <h3 class="text-base font-bold text-white font-['Outfit']">How CHEAT OUSSAMA Works — Step-by-Step Guide</h3>
+            <h3 class="text-base font-bold text-white font-['Outfit']">How CHEAT OUSSAMA Works â€” Step-by-Step Guide</h3>
             <p class="text-xs text-slate-400 font-mono">Follow these 4 simple steps to protect your applications</p>
           </div>
         </div>
@@ -1254,7 +1258,7 @@
           </div>
           <div>
             <label class="modal-label">Password</label>
-            <input type="password" id="userCreatePass" required placeholder="••••••••" class="form-input">
+            <input type="password" id="userCreatePass" required placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢" class="form-input">
           </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
@@ -1299,7 +1303,7 @@
         <div>
           <label class="modal-label">Username</label>
           <input type="text" id="adminCreateName" required minlength="3" maxlength="32" placeholder="oussama" class="form-input">
-          <p class="text-[10px] text-slate-500 font-mono mt-1">3–32 characters. Letters, numbers, spaces, dots, dashes and underscores.</p>
+          <p class="text-[10px] text-slate-500 font-mono mt-1">3â€“32 characters. Letters, numbers, spaces, dots, dashes and underscores.</p>
         </div>
         <div>
           <label class="modal-label">Password</label>
@@ -1551,6 +1555,6 @@
   <div id="toastContainer" class="fixed bottom-6 right-6 z-50 space-y-3 pointer-events-none"></div>
 
   <!-- Application Logic -->
-  <script src="js/dashboard.js?v=3.2"></script>
+  <script src="js/dashboard.js?v=3.3"></script>
 </body>
 </html>

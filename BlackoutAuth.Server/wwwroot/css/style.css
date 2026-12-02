@@ -1039,7 +1039,7 @@ body.app-ready .site-bg-watermark {
   letter-spacing: 0.2em;
 }
 
-#mainApp .account-switch {
+#mainApp .app-switcher {
   background: rgba(5, 12, 8, 0.62);
   border: 1px solid rgba(74, 222, 128, 0.20);
   border-radius: 12px;
@@ -1048,17 +1048,90 @@ body.app-ready .site-bg-watermark {
     0 6px 18px -10px rgba(0, 0, 0, 0.7);
 }
 
-#mainApp .account-switch:hover {
+#mainApp .app-switcher:hover {
   background: rgba(8, 18, 12, 0.78);
   border-color: rgba(74, 222, 128, 0.38);
 }
 
-#mainApp .account-menu {
-  background: rgba(4, 10, 7, 0.95);
+#mainApp .app-switcher-menu {
+  padding: 5px;
+  background: rgba(4, 10, 7, 0.97);
   border: 1px solid rgba(74, 222, 128, 0.22);
-  border-radius: 12px;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 40px -14px rgba(0, 0, 0, 0.9);
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+#mainApp .app-switcher-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  color: #cbd5e1;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+#mainApp .app-switcher-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  color: #ffffff;
+}
+
+#mainApp .app-switcher-item.selected {
+  background: #2563eb;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 6px 16px -8px rgba(37, 99, 235, 0.85);
+}
+
+#mainApp .app-switcher-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+#mainApp .app-switcher-name i {
+  width: 13px;
+  text-align: center;
+  font-size: 10px;
+  opacity: 0.8;
+  flex-shrink: 0;
+}
+
+#mainApp .app-switcher-name span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#mainApp .app-switcher-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+  flex-shrink: 0;
+}
+
+#mainApp .app-switcher-dot.paused {
+  background: #64748b;
+  box-shadow: none;
+}
+
+#mainApp .app-switcher-empty {
+  padding: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px;
+  color: #64748b;
+  text-align: center;
 }
 
 /* Navigation */
@@ -1125,13 +1198,37 @@ body.app-ready .site-bg-watermark {
   padding-bottom: 8px;
 }
 
-#mainApp #accountDropdown {
+#mainApp #sidebarAppSwitcher {
   padding-bottom: 10px;
 }
 
 #mainApp .sidebar-bottom .nav-item {
   padding-top: 0.45rem;
   padding-bottom: 0.45rem;
+}
+
+#mainApp .sidebar-bottom-divider {
+  height: 1px;
+  margin: 5px 8px;
+  background: linear-gradient(90deg, transparent, rgba(244, 63, 94, 0.30), transparent);
+}
+
+#mainApp .sidebar-bottom .nav-logout {
+  color: #fb7185;
+}
+
+#mainApp .sidebar-bottom .nav-logout i {
+  color: #fb7185;
+}
+
+#mainApp .sidebar-bottom .nav-logout:hover {
+  color: #fecdd3;
+  background: rgba(244, 63, 94, 0.10);
+  border-color: rgba(244, 63, 94, 0.22);
+}
+
+#mainApp .sidebar-bottom .nav-logout:hover i {
+  color: #fb7185;
 }
 
 #mainApp .app-main .chart-panel {

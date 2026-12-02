@@ -190,8 +190,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initAppParticles();
 
   document.addEventListener('click', (e) => {
-    const dropdown = document.getElementById('accountDropdown');
-    if (dropdown && !dropdown.contains(e.target)) closeAccountMenu();
+    const switcher = document.getElementById('sidebarAppSwitcher');
+    if (switcher && !switcher.contains(e.target)) closeAppSwitcher();
   });
 
   if (!adminToken) {
@@ -213,13 +213,62 @@ function hideLoginModal() {
   modal.classList.add('hidden');
 }
 
-function toggleAccountMenu(e) {
+// ================= SIDEBAR APP SWITCHER =================
+function toggleAppSwitcher(e) {
   if (e) e.stopPropagation();
-  document.getElementById('accountMenu')?.classList.toggle('hidden');
+  const menu = document.getElementById('appSwitcherMenu');
+  if (!menu) return;
+  const opening = menu.classList.contains('hidden');
+  menu.classList.toggle('hidden');
+  document.getElementById('appSwitcherChevron')?.classList.toggle('rotate-180', opening);
+  if (opening) renderSidebarApps();
 }
 
-function closeAccountMenu() {
-  document.getElementById('accountMenu')?.classList.add('hidden');
+function closeAppSwitcher() {
+  document.getElementById('appSwitcherMenu')?.classList.add('hidden');
+  document.getElementById('appSwitcherChevron')?.classList.remove('rotate-180');
+}
+
+function escapeAppName(name) {
+  return String(name).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function renderSidebarApps() {
+  const menu = document.getElementById('appSwitcherMenu');
+  const label = document.getElementById('appSwitcherLabel');
+  if (!menu || !label) return;
+
+  const selected = appsCache.find(a => a.id === currentAppId);
+  label.textContent = selected ? selected.name : 'All Applications';
+
+  let html = `<button type="button" onclick="selectSidebarApp('')" class="app-switcher-item${currentAppId ? '' : ' selected'}">
+      <span class="app-switcher-name"><i class="fa-solid fa-layer-group"></i><span>All Applications</span></span>
+    </button>`;
+
+  if (appsCache.length === 0) {
+    html += `<div class="app-switcher-empty">No applications yet</div>`;
+  } else {
+    html += appsCache.map(app => `
+      <button type="button" onclick="selectSidebarApp('${app.id}')" class="app-switcher-item${app.id === currentAppId ? ' selected' : ''}">
+        <span class="app-switcher-name"><i class="fa-solid fa-cube"></i><span>${escapeAppName(app.name)}</span></span>
+        <span class="app-switcher-dot${app.isEnabled ? '' : ' paused'}"></span>
+      </button>`).join('');
+  }
+
+  menu.innerHTML = html;
+}
+
+function selectSidebarApp(appId) {
+  currentAppId = appId || '';
+  const topSel = document.getElementById('appSelector');
+  if (topSel) topSel.value = currentAppId;
+  closeAppSwitcher();
+
+  const app = appsCache.find(a => a.id === currentAppId);
+  showToast(app ? `Switched to '${app.name}'` : 'Showing all applications', 'info');
+
+  refreshData();
+  renderSidebarApps();
 }
 
 async function handleLogin(e) {
@@ -265,7 +314,7 @@ function logout() {
   const nameDisplay = document.getElementById('adminNameDisplay');
   if (nameDisplay) nameDisplay.textContent = 'admin';
   applyAdminTabVisibility();
-  closeAccountMenu();
+  closeAppSwitcher();
   showLoginModal();
   showToast('Logged out successfully.', 'info');
 }
@@ -311,7 +360,7 @@ async function initDashboard() {
 }
 
 function switchTab(tabId) {
-  closeAccountMenu();
+  closeAppSwitcher();
   if (tabId === 'allusers' && !isSuperAdmin()) tabId = 'dashboard';
   document.querySelectorAll('.tab-pane').forEach(el => el.classList.add('hidden'));
   document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -505,16 +554,20 @@ function populateAppSelectors() {
     topSel.value = oldVal;
   }
   updateSdkCodeView();
+  renderSidebarApps();
 }
 
 function onAppFilterChange() {
   currentAppId = document.getElementById('appSelector').value;
+  renderSidebarApps();
   refreshData();
 }
 
 function renderApps() {
   const container = document.getElementById('appsList');
   if (!container) return;
+
+  renderSidebarApps();
 
   // 1. Update Top Stats
   const totalApps = appsCache.length;
@@ -531,9 +584,6 @@ function renderApps() {
   if (statSessions) statSessions.textContent = '0';
 
   // 2. Resolve Active App and populate Left Column Credentials
-  if (!currentAppId && appsCache.length > 0) {
-    currentAppId = appsCache[0].id;
-  }
   const selectedApp = appsCache.find(a => a.id === currentAppId) || appsCache[0] || null;
 
   if (selectedApp) {
@@ -643,6 +693,7 @@ function selectActiveApp(appId) {
   currentAppId = appId;
   const topSel = document.getElementById('appSelector');
   if (topSel) topSel.value = appId;
+  renderSidebarApps();
   renderApps();
   loadStats();
   const app = appsCache.find(a => a.id === appId);
