@@ -203,6 +203,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 function showLoginModal() {
+  document.body.classList.remove('app-ready');
   const modal = document.getElementById('loginModal');
   modal.classList.remove('hidden');
 }
@@ -284,6 +285,7 @@ function apiFetch(url, options = {}) {
 }
 
 async function initDashboard() {
+  document.body.classList.add('app-ready');
   await loadApps();
   await loadStats();
   initChart();
@@ -375,7 +377,18 @@ async function loadStats() {
 }
 
 function initChart() {
+  if (chartInstance) {
+    chartInstance.destroy();
+    chartInstance = null;
+  }
   const ctx = document.getElementById('authChart').getContext('2d');
+  const successFill = ctx.createLinearGradient(0, 0, 0, 300);
+  successFill.addColorStop(0, 'rgba(34, 197, 94, 0.30)');
+  successFill.addColorStop(1, 'rgba(34, 197, 94, 0)');
+  const failedFill = ctx.createLinearGradient(0, 0, 0, 300);
+  failedFill.addColorStop(0, 'rgba(251, 146, 60, 0.18)');
+  failedFill.addColorStop(1, 'rgba(251, 146, 60, 0)');
+
   chartInstance = new Chart(ctx, {
     type: 'line',
     data: {
@@ -384,20 +397,30 @@ function initChart() {
         {
           label: 'Success',
           data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#22c55e',
-          backgroundColor: 'rgba(34, 197, 94, 0.1)',
+          borderColor: '#4ade80',
+          backgroundColor: successFill,
+          borderWidth: 2,
           tension: 0.4,
           fill: true,
-          pointBackgroundColor: '#22c55e'
+          pointBackgroundColor: '#4ade80',
+          pointBorderColor: 'rgba(4, 12, 8, 0.9)',
+          pointBorderWidth: 1.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 4
         },
         {
           label: 'Failed/Blocked',
           data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#F43F5E',
-          backgroundColor: 'rgba(244, 63, 94, 0.05)',
+          borderColor: '#fb923c',
+          backgroundColor: failedFill,
+          borderWidth: 2,
           tension: 0.4,
           fill: true,
-          pointBackgroundColor: '#F43F5E'
+          pointBackgroundColor: '#fb923c',
+          pointBorderColor: 'rgba(4, 12, 8, 0.9)',
+          pointBorderWidth: 1.5,
+          pointRadius: 2.5,
+          pointHoverRadius: 4
         }
       ]
     },
@@ -405,7 +428,17 @@ function initChart() {
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
-        legend: { display: false }
+        legend: { display: false },
+        tooltip: {
+          backgroundColor: 'rgba(4, 12, 8, 0.95)',
+          borderColor: 'rgba(74, 222, 128, 0.35)',
+          borderWidth: 1,
+          titleColor: '#ffffff',
+          bodyColor: '#cbd5e1',
+          padding: 10,
+          cornerRadius: 8,
+          displayColors: true
+        }
       },
       scales: {
         x: {

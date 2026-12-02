@@ -32,14 +32,19 @@ body {
 }
 
 .site-bg-watermark-image {
-  width: min(760px, 85vw);
-  height: min(760px, 85vh);
+  width: min(660px, 78vw);
+  height: min(660px, 78vh);
   object-fit: contain;
   mix-blend-mode: screen;
-  opacity: 0.14;
+  opacity: 0.09;
   filter: drop-shadow(0 0 60px rgba(34, 197, 94, 0.45));
   user-select: none;
   pointer-events: none;
+}
+
+/* Keep the big watermark for the login screen; the app has its own chart watermark */
+body.app-ready .site-bg-watermark {
+  display: none;
 }
 
 /* Custom Scrollbar */
@@ -1130,7 +1135,22 @@ body {
 }
 
 #mainApp .app-main .chart-panel {
+  display: flex;
+  flex-direction: column;
   padding: 20px;
+}
+
+#mainApp .app-main .chart-canvas-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 240px;
+}
+
+#mainApp .app-main .chart-canvas-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 #mainApp .app-main .quick-panel {
@@ -1387,11 +1407,20 @@ body {
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
 }
 
+#mainApp .app-main .chart-panel .text-rose-400 {
+  color: #fb923c !important;
+}
+
+#mainApp .app-main .chart-panel .bg-rose-500 {
+  background-color: #fb923c !important;
+}
+
 #mainApp .app-main .chart-watermark {
   position: absolute;
   left: 50%;
   top: 52%;
-  width: min(390px, 82%);
+  width: auto;
+  height: min(390px, 78%);
   transform: translate(-50%, -50%);
   opacity: 0.19;
   mix-blend-mode: screen;
@@ -1451,20 +1480,20 @@ body {
 
 /* Glass treatment for cards in the remaining tabs */
 #mainApp .app-main [class*="bg-[#0e1017]"] {
-  background: linear-gradient(160deg, rgba(8, 16, 11, 0.50) 0%, rgba(4, 8, 6, 0.36) 100%) !important;
-  border-color: rgba(74, 222, 128, 0.16) !important;
+  background: linear-gradient(160deg, rgba(8, 16, 11, 0.50) 0%, rgba(4, 8, 6, 0.36) 100%);
+  border-color: rgba(74, 222, 128, 0.16);
   backdrop-filter: blur(16px) saturate(130%);
   -webkit-backdrop-filter: blur(16px) saturate(130%);
 }
 
 #mainApp .app-main [class*="bg-[#13151f]"] {
-  background: rgba(5, 12, 8, 0.55) !important;
-  border-color: rgba(74, 222, 128, 0.14) !important;
+  background: rgba(5, 12, 8, 0.55);
+  border-color: rgba(74, 222, 128, 0.14);
 }
 
 #mainApp .app-main [class*="bg-[#121520]"] {
-  background: rgba(5, 12, 8, 0.60) !important;
-  border-color: rgba(74, 222, 128, 0.16) !important;
+  background: rgba(5, 12, 8, 0.60);
+  border-color: rgba(74, 222, 128, 0.16);
 }
 
 #mainApp .app-main table tbody tr {
@@ -1473,6 +1502,20 @@ body {
 
 #mainApp .app-main table tbody tr:hover {
   background: rgba(34, 197, 94, 0.06) !important;
+}
+
+/* Let the dashboard chart + quick actions fill the viewport on desktop */
+@media (min-width: 1024px) {
+  #mainApp #tab-dashboard.active:not(.hidden) {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 138px);
+  }
+
+  #mainApp #tab-dashboard.active:not(.hidden) > .grid:last-child {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
 }
 
 @media (max-width: 1100px) {
