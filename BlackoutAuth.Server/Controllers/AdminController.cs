@@ -30,7 +30,15 @@ namespace BlackoutAuth.Server.Controllers
         public record AdminCreateRequest(string Username, string Password);
         public record AppCreateRequest(string Name, string OwnerId, string Version, bool HwidLockEnabled, string? DownloadUrl, string? DiscordWebhookUrl);
         public record AppUpdateRequest(string Name, string Version, bool IsEnabled, bool HwidLockEnabled, string? DownloadUrl, string? DiscordWebhookUrl);
-        public record KeyGenerateRequest(string AppId, int Count, int DurationDays, int Level, string? Prefix, string? Note, int MaxUses);
+        public record KeyGenerateRequest(
+            string AppId,
+            int Count,
+            int DurationDays,
+            int Level,
+            string? Prefix = null,
+            string? Note = null,
+            int MaxUses = 1,
+            string? CustomKey = null);
         public record UserCreateRequest(string AppId, string Username, string Password, int DurationDays, int Level, int MaxLogins);
         public record UserBanRequest(bool Banned, string? Reason);
         public record UserExtendRequest(int Days);
@@ -412,14 +420,29 @@ namespace BlackoutAuth.Server.Controllers
             if (app == null) return NotFound(new { success = false, message = "Application not found or access denied." });
 
             int count = Math.Clamp(req.Count, 1, 100);
-            var generatedKeys = new List<LicenseKey>();
             string prefix = string.IsNullOrWhiteSpace(req.Prefix) ? "CHEAT" : req.Prefix.Trim().ToUpperInvariant();
+            string? customKey = string.IsNullOrWhiteSpace(req.CustomKey) ? null : req.CustomKey.Trim();
+
+            if (customKey != null)
+            {
+                bool validChars = customKey.All(c => char.IsLetterOrDigit(c) || c is '.' or '_' or '@' or '#' or '-');
+                if (customKey.Length < 3 || customKey.Length > 64 || !validChars)
+                    return BadRequest(new { success = false, message = "Custom key must be 3-64 characters and use only letters, numbers, dots, dashes, underscores, @ or #." });
+
+                if (await _db.LicenseKeys.AnyAsync(k => k.Key == customKey))
+                    return BadRequest(new { success = false, message = "This license key already exists." });
+
+                // A custom key is always a single license.
+                count = 1;
+            }
+
+            var generatedKeys = new List<LicenseKey>();
 
             for (int i = 0; i < count; i++)
             {
                 var license = new LicenseKey
                 {
-                    Key = CryptoService.GenerateLicenseKey(prefix),
+                    Key = customKey ?? CryptoService.GenerateLicenseKey(prefix),
                     AppId = req.AppId,
                     DurationDays = req.DurationDays <= 0 ? 30 : req.DurationDays,
                     Level = req.Level <= 0 ? 1 : req.Level,

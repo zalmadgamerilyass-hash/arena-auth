@@ -1559,3 +1559,229 @@ body.app-ready .site-bg-watermark {
     animation: none;
   }
 }
+
+/* ================= CREATE LICENSE MODAL ================= */
+#keyGenModal .license-modal {
+  max-width: 34rem;
+  max-height: calc(100vh - 32px);
+  overflow-y: auto;
+  padding: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(34, 197, 94, 0.10), transparent 70%),
+    linear-gradient(165deg, #12161d 0%, #0a0d13 100%);
+  border: 1px solid rgba(74, 222, 128, 0.20);
+  border-radius: 16px;
+  box-shadow:
+    0 30px 80px -24px rgba(0, 0, 0, 0.95),
+    0 0 50px rgba(34, 197, 94, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+#keyGenModal .license-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 26px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+#keyGenModal .license-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+#keyGenModal .license-close {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #64748b;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+#keyGenModal .license-close:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+#keyGenModal .license-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 26px 22px;
+}
+
+#keyGenModal .license-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+#keyGenModal .license-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #cbd5e1;
+  letter-spacing: 0.005em;
+}
+
+#keyGenModal .license-label .req {
+  color: #fb7185;
+  font-weight: 700;
+}
+
+#keyGenModal .license-optional {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+#keyGenModal .license-info {
+  margin-left: auto;
+  color: #475569;
+  font-size: 12px;
+  cursor: help;
+  transition: color 0.2s ease;
+}
+
+#keyGenModal .license-info:hover {
+  color: #4ade80;
+}
+
+#keyGenModal .license-input {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  background-color: #0a0c11;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  color: #f8fafc;
+}
+
+#keyGenModal .license-input::placeholder {
+  color: #475569;
+}
+
+#keyGenModal .license-input:focus {
+  outline: none;
+  border-color: rgba(74, 222, 128, 0.65);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.13);
+}
+
+#keyGenModal .license-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+#keyGenModal select.license-input {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 11px;
+  padding-right: 32px;
+}
+
+#keyGenModal .license-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+#keyGenModal .license-grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+#keyGenModal .license-key-input {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px;
+  letter-spacing: 0.02em;
+}
+
+#keyGenModal .license-hint {
+  font-size: 11px;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+#keyGenModal .license-hint-active {
+  color: #4ade80;
+}
+
+#keyGenModal .license-note {
+  min-height: 64px;
+  max-height: 120px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+#keyGenModal .license-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 26px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+#keyGenModal .license-cancel {
+  padding: 10px 22px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+#keyGenModal .license-cancel:hover {
+  background: #e2e8f0;
+}
+
+#keyGenModal .license-cancel:active {
+  transform: translateY(1px);
+}
+
+#keyGenModal .license-submit {
+  padding: 10px 22px;
+  border-radius: 9px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+@media (max-width: 560px) {
+  #keyGenModal .license-modal {
+    margin: 12px;
+  }
+
+  #keyGenModal .license-head {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  #keyGenModal .license-body {
+    padding: 18px;
+  }
+
+  #keyGenModal .license-foot {
+    padding: 14px 18px;
+  }
+
+  #keyGenModal .license-grid,
+  #keyGenModal .license-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

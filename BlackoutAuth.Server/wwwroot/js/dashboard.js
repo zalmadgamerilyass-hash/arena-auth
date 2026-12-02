@@ -902,34 +902,50 @@ async function loadKeys() {
 async function handleKeyGenerate(e) {
   e.preventDefault();
   const appId = document.getElementById('genAppId').value;
-  const count = parseInt(document.getElementById('genCount').value) || 1;
-  const duration = parseInt(document.getElementById('genDuration').value) || 30;
+  const customKey = document.getElementById('genCustomKey').value.trim();
+  let count = parseInt(document.getElementById('genCount').value) || 1;
   const level = parseInt(document.getElementById('genLevel').value) || 1;
   const maxUses = parseInt(document.getElementById('genMaxUses')?.value) || 1;
-  const prefix = document.getElementById('genPrefix').value;
-  const note = document.getElementById('genNote').value;
+  const note = document.getElementById('genNote').value.trim();
+
+  const expiryUnit = document.getElementById('genExpiryUnit').value;
+  const expiryValue = parseInt(document.getElementById('genExpiryDuration').value) || 30;
+  const unitMultipliers = { days: 1, weeks: 7, months: 30, years: 365, lifetime: 1 };
+  const duration = expiryUnit === 'lifetime'
+    ? 99999
+    : Math.max(1, expiryValue * (unitMultipliers[expiryUnit] || 1));
+
+  if (customKey) {
+    if (customKey.length < 3 || customKey.length > 64 || !/^[\p{L}\p{N}._@#-]+$/u.test(customKey)) {
+      showToast('Custom key: 3-64 characters, letters/numbers and . _ @ # - only.', 'error');
+      return;
+    }
+    count = 1;
+  }
 
   try {
     const data = await apiFetch(`${API_BASE}/keys/generate`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ appId, count, durationDays: duration, level, maxUses, prefix, note })
+      body: JSON.stringify({ appId, count, durationDays: duration, level, maxUses, customKey: customKey || null, note })
     });
 
     if (data.success) {
-      // Show generated keys in a modal so the user can copy them all
+      // Show the created key(s) in a modal so the user can copy them
       const keysContainer = document.getElementById('generatedKeysText');
       if (keysContainer) {
         keysContainer.value = data.keys.join('\n');
       }
       document.getElementById('generatedKeysModal').classList.remove('hidden');
-      showToast(`Generated ${data.count} keys successfully!`, 'success');
+      showToast(data.count === 1 ? 'License created successfully!' : `Generated ${data.count} keys successfully!`, 'success');
       closeModal('keyGenModal');
       await loadKeys();
       await loadStats();
+    } else {
+      showToast(data.message || 'Unable to create license.', 'error');
     }
   } catch (err) {
-    showToast('Error generating keys.', 'error');
+    showToast('Error creating license.', 'error');
   }
 }
 
@@ -1460,7 +1476,58 @@ async function testWebhook() {
 }
 
 // ================= MODAL & TOAST HELPERS =================
-function openKeyModal() { document.getElementById('keyGenModal').classList.remove('hidden'); }
+function openKeyModal() {
+  const customKey = document.getElementById('genCustomKey');
+  if (customKey) customKey.value = '';
+  const count = document.getElementById('genCount');
+  if (count) {
+    count.disabled = false;
+    count.value = 1;
+  }
+  const unit = document.getElementById('genExpiryUnit');
+  if (unit) unit.value = 'days';
+  const duration = document.getElementById('genExpiryDuration');
+  if (duration) {
+    duration.disabled = false;
+    duration.required = true;
+    duration.value = 30;
+  }
+  syncCustomKeyState();
+  document.getElementById('keyGenModal').classList.remove('hidden');
+}
+
+function syncCustomKeyState() {
+  const custom = document.getElementById('genCustomKey');
+  const count = document.getElementById('genCount');
+  const hint = document.getElementById('genCustomKeyHint');
+  if (!custom || !count) return;
+
+  const hasCustomKey = custom.value.trim().length > 0;
+  count.disabled = hasCustomKey;
+  if (hasCustomKey) count.value = 1;
+
+  if (hint) {
+    hint.textContent = hasCustomKey
+      ? 'Custom key mode: exactly 1 license will be created with the key above.'
+      : 'Leave empty to auto-generate random keys. A custom key is used exactly as typed.';
+    hint.classList.toggle('license-hint-active', hasCustomKey);
+  }
+}
+
+function syncLifetimeState() {
+  const unit = document.getElementById('genExpiryUnit');
+  const duration = document.getElementById('genExpiryDuration');
+  if (!unit || !duration) return;
+
+  const lifetime = unit.value === 'lifetime';
+  duration.disabled = lifetime;
+  duration.required = !lifetime;
+  if (lifetime) {
+    duration.value = 99999;
+  } else if (duration.value === '99999') {
+    duration.value = 30;
+  }
+}
 function openAppModal() { document.getElementById('appModal').classList.remove('hidden'); }
 function openVarModal() { document.getElementById('varModal').classList.remove('hidden'); }
 function openFileModal() { document.getElementById('fileModal').classList.remove('hidden'); }
