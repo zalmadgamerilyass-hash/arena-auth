@@ -86,4 +86,41 @@ Console.WriteLine("  Default App Name:   EmpireXApp                        ");
 Console.WriteLine("  Default Secret:     cheat_secret_9999a8b7c6d5e4f321 ");
 Console.WriteLine("==========================================================");
 
+// Run the Discord bot next to the server when DISCORD_TOKEN is set
+app.Lifetime.ApplicationStarted.Register(() => _ = RunDiscordBotAsync(port, app.Lifetime.ApplicationStopping));
+
 app.Run();
+
+static async Task RunDiscordBotAsync(string port, CancellationToken stopping)
+{
+    string botDir = Path.Combine(AppContext.BaseDirectory, "bot");
+    if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DISCORD_TOKEN")) || !File.Exists(Path.Combine(botDir, "index.js")))
+    {
+        Console.WriteLine("[Bot] Not started: DISCORD_TOKEN is not set.");
+        return;
+    }
+
+    while (!stopping.IsCancellationRequested)
+    {
+        try
+        {
+            var start = new System.Diagnostics.ProcessStartInfo("node") { WorkingDirectory = botDir, UseShellExecute = false };
+            start.ArgumentList.Add("--max-old-space-size=64");
+            start.ArgumentList.Add("index.js");
+            start.Environment["API_BASE_URL"] = $"http://127.0.0.1:{port}/api/bot";
+            start.Environment["BOT_SECRET"] = BlackoutAuth.Server.Controllers.BotController.BotSecret;
+
+            using var bot = System.Diagnostics.Process.Start(start)!;
+            using var killOnStop = stopping.Register(() => { try { bot.Kill(); } catch { } });
+            await bot.WaitForExitAsync(stopping);
+            Console.WriteLine($"[Bot] Stopped with code {bot.ExitCode}. Restarting in 60 seconds.");
+            await Task.Delay(TimeSpan.FromSeconds(60), stopping);
+        }
+        catch (OperationCanceledException) { return; }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"[Bot] Could not start: {ex.Message}");
+            return;
+        }
+    }
+}
