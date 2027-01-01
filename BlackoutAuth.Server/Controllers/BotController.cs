@@ -11,24 +11,21 @@ namespace BlackoutAuth.Server.Controllers
     public class BotController : ControllerBase
     {
         private readonly AuthDbContext _db;
-        private const string BotSecret = "zyrex-bot-9f4c2e7a1b8d6f3e5c0a7b4d2f8e1c6a";
+        // Set BOT_SECRET to let a bot hosted elsewhere connect. Otherwise a new random value is used on each start.
+        public static readonly string BotSecret = Environment.GetEnvironmentVariable("BOT_SECRET") is { Length: >= 24 } configured
+            ? configured
+            : CryptoService.GenerateRandomKey(32);
 
         public BotController(AuthDbContext db)
         {
             _db = db;
         }
 
-        private bool IsAuthorized()
-        {
-            if (Request.Headers.TryGetValue("x-bot-secret", out var secret) && secret == BotSecret)
-                return true;
-
-            var ip = HttpContext.Connection.RemoteIpAddress;
-            if (ip != null && System.Net.IPAddress.IsLoopback(ip))
-                return true;
-
-            return false;
-        }
+        private bool IsAuthorized() =>
+            Request.Headers.TryGetValue("x-bot-secret", out var secret) &&
+            System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                System.Text.Encoding.UTF8.GetBytes(secret.ToString()),
+                System.Text.Encoding.UTF8.GetBytes(BotSecret));
 
         public record BotKeyGenRequest(
             string? AppId,
@@ -41,6 +38,7 @@ namespace BlackoutAuth.Server.Controllers
             List<string>? Products
         );
 
+        public record BotUserCreateRequest(string AppId, string Username, string Password, int DurationDays, string? CreatedBy);
         public record BotStatusRequest(string? Status);
         public record BotExtendRequest(float? ExtraDays);
         public record BotPurgeRequest(string? Mode);
@@ -117,7 +115,7 @@ namespace BlackoutAuth.Server.Controllers
             {
                 var license = new LicenseKey
                 {
-                    Key = CryptoService.GenerateLicenseKey("CHEAT"),
+                    Key = CryptoService.GenerateLicenseKey("EMPIRE"),
                     AppId = app.Id,
                     DurationDays = durationDays,
                     Level = 1,
@@ -146,6 +144,40 @@ namespace BlackoutAuth.Server.Controllers
             }).ToList();
 
             return Ok(new { keys = result });
+        }
+
+        [HttpPost("users/create")]
+        public async Task<IActionResult> CreateUser([FromBody] BotUserCreateRequest req)
+        {
+            if (!IsAuthorized()) return Unauthorized();
+
+            if (!await _db.Applications.AnyAsync(a => a.Id == req.AppId))
+                return NotFound(new { success = false, message = "Application not found." });
+
+            if (await _db.Users.AnyAsync(u => u.AppId == req.AppId && u.Username.ToLower() == req.Username.ToLower()))
+                return BadRequest(new { success = false, message = "This username already exists." });
+
+            DateTime expiry = req.DurationDays >= 99999 ? DateTime.UtcNow.AddYears(100) : DateTime.UtcNow.AddDays(Math.Max(1, req.DurationDays));
+            string salt = Guid.NewGuid().ToString("N");
+
+            _db.Users.Add(new AppUser
+            {
+                AppId = req.AppId,
+                Username = req.Username,
+                PasswordHash = AuthDbContext.HashPassword(req.Password, salt) + ":" + salt,
+                ExpiryDate = expiry,
+                CreatedAt = DateTime.UtcNow
+            });
+            _db.SecurityLogs.Add(new SecurityLog
+            {
+                AppId = req.AppId,
+                Username = req.Username,
+                Action = "BOT_CREATE_USER",
+                Details = $"Created from Discord by {req.CreatedBy}. Expiry: {expiry:yyyy-MM-dd}",
+                Severity = "INFO"
+            });
+            await _db.SaveChangesAsync();
+            return Ok(new { success = true });
         }
 
         [HttpGet("keys")]
