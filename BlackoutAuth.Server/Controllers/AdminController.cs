@@ -15,8 +15,9 @@ namespace BlackoutAuth.Server.Controllers
         // Maps token -> (username, expiry)
         private static readonly Dictionary<string, (string Username, DateTime Expiry)> _adminSessions = new();
 
-        // Rate limiting: maps IP -> block-until time
-        private static readonly Dictionary<string, DateTime> _failedAdminLogins = new();
+        // Rate limiting: maps IP -> (failed attempts, window end)
+        private const int MaxFailedAdminLogins = 5;
+        private static readonly Dictionary<string, (int Count, DateTime Until)> _failedAdminLogins = new();
 
         // Maps username -> active token (for 1-session-per-user enforcement)
         private static readonly Dictionary<string, string> _userActiveToken = new();
@@ -155,19 +156,19 @@ namespace BlackoutAuth.Server.Controllers
         {
             string ipAddress = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown";
 
-            // Rate limiting: block IP after 5 failed attempts for 15 minutes
+            // Rate limiting: block IP after 5 failed attempts for 5 minutes
             lock (_failedAdminLogins)
             {
-                if (_failedAdminLogins.TryGetValue(ipAddress, out var blockTime))
+                if (_failedAdminLogins.TryGetValue(ipAddress, out var failed))
                 {
-                    if (DateTime.UtcNow < blockTime)
-                    {
-                        int remainingMinutes = (int)Math.Ceiling((blockTime - DateTime.UtcNow).TotalMinutes);
-                        return Unauthorized(new { success = false, message = $"Too many failed attempts. Try again in {remainingMinutes} minute(s)." });
-                    }
-                    else
+                    if (DateTime.UtcNow >= failed.Until)
                     {
                         _failedAdminLogins.Remove(ipAddress);
+                    }
+                    else if (failed.Count >= MaxFailedAdminLogins)
+                    {
+                        int remainingMinutes = (int)Math.Ceiling((failed.Until - DateTime.UtcNow).TotalMinutes);
+                        return Unauthorized(new { success = false, message = $"Too many failed attempts. Try again in {remainingMinutes} minute(s)." });
                     }
                 }
             }
@@ -177,7 +178,8 @@ namespace BlackoutAuth.Server.Controllers
             {
                 lock (_failedAdminLogins)
                 {
-                    _failedAdminLogins[ipAddress] = DateTime.UtcNow.AddMinutes(15);
+                    int count = _failedAdminLogins.TryGetValue(ipAddress, out var previous) ? previous.Count + 1 : 1;
+                    _failedAdminLogins[ipAddress] = (count, DateTime.UtcNow.AddMinutes(5));
                 }
                 return Unauthorized(new { success = false, message = "Invalid credentials." });
             }
@@ -187,7 +189,8 @@ namespace BlackoutAuth.Server.Controllers
             {
                 lock (_failedAdminLogins)
                 {
-                    _failedAdminLogins[ipAddress] = DateTime.UtcNow.AddMinutes(15);
+                    int count = _failedAdminLogins.TryGetValue(ipAddress, out var previous) ? previous.Count + 1 : 1;
+                    _failedAdminLogins[ipAddress] = (count, DateTime.UtcNow.AddMinutes(5));
                 }
                 return Unauthorized(new { success = false, message = "Invalid credentials." });
             }
