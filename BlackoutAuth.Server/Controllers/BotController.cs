@@ -97,7 +97,7 @@ namespace BlackoutAuth.Server.Controllers
             {
                 app = new Application
                 {
-                    Name = "CheatOussamaApp",
+                    Name = "EmpireXApp",
                     OwnerId = "OWNER-CHEAT",
                     AdminUsername = "ADMIN",
                     Version = "1.0",
