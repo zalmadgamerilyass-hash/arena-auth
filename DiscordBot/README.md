@@ -1,4 +1,4 @@
-# 🤖 Arena & CheatOussama Discord Bot
+# 🤖 Arena & EmpireX Discord Bot
 
 Discord bot designed to manage licenses and authenticate users directly through Discord.
 
