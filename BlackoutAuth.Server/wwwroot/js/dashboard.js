@@ -27,10 +27,10 @@ function initLoginParticles() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette = [
-    [74, 222, 128],
-    [34, 197, 94],
-    [251, 146, 60],
-    [168, 85, 247],
+    [255, 60, 60],
+    [220, 20, 30],
+    [255, 110, 80],
+    [150, 10, 20],
     [255, 255, 255]
   ];
   let width = 0;
@@ -108,10 +108,10 @@ function initAppParticles() {
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const palette = [
-    [74, 222, 128],
-    [34, 197, 94],
-    [251, 146, 60],
-    [168, 85, 247],
+    [255, 60, 60],
+    [220, 20, 30],
+    [255, 110, 80],
+    [150, 10, 20],
     [255, 255, 255]
   ];
   let width = 0;
@@ -432,11 +432,11 @@ function initChart() {
   }
   const ctx = document.getElementById('authChart').getContext('2d');
   const successFill = ctx.createLinearGradient(0, 0, 0, 300);
-  successFill.addColorStop(0, 'rgba(34, 197, 94, 0.30)');
-  successFill.addColorStop(1, 'rgba(34, 197, 94, 0)');
+  successFill.addColorStop(0, 'rgba(239, 30, 40, 0.30)');
+  successFill.addColorStop(1, 'rgba(239, 30, 40, 0)');
   const failedFill = ctx.createLinearGradient(0, 0, 0, 300);
-  failedFill.addColorStop(0, 'rgba(251, 146, 60, 0.18)');
-  failedFill.addColorStop(1, 'rgba(251, 146, 60, 0)');
+  failedFill.addColorStop(0, 'rgba(203, 213, 225, 0.18)');
+  failedFill.addColorStop(1, 'rgba(203, 213, 225, 0)');
 
   chartInstance = new Chart(ctx, {
     type: 'line',
@@ -446,13 +446,13 @@ function initChart() {
         {
           label: 'Success',
           data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#4ade80',
+          borderColor: '#ef1e28',
           backgroundColor: successFill,
           borderWidth: 2,
           tension: 0.4,
           fill: true,
-          pointBackgroundColor: '#4ade80',
-          pointBorderColor: 'rgba(4, 12, 8, 0.9)',
+          pointBackgroundColor: '#ef1e28',
+          pointBorderColor: 'rgba(12, 4, 5, 0.9)',
           pointBorderWidth: 1.5,
           pointRadius: 2.5,
           pointHoverRadius: 4
@@ -460,13 +460,13 @@ function initChart() {
         {
           label: 'Failed/Blocked',
           data: [0, 0, 0, 0, 0, 0, 0],
-          borderColor: '#fb923c',
+          borderColor: '#cbd5e1',
           backgroundColor: failedFill,
           borderWidth: 2,
           tension: 0.4,
           fill: true,
-          pointBackgroundColor: '#fb923c',
-          pointBorderColor: 'rgba(4, 12, 8, 0.9)',
+          pointBackgroundColor: '#cbd5e1',
+          pointBorderColor: 'rgba(12, 4, 5, 0.9)',
           pointBorderWidth: 1.5,
           pointRadius: 2.5,
           pointHoverRadius: 4
@@ -479,8 +479,8 @@ function initChart() {
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(4, 12, 8, 0.95)',
-          borderColor: 'rgba(74, 222, 128, 0.35)',
+          backgroundColor: 'rgba(12, 4, 5, 0.95)',
+          borderColor: 'rgba(239, 30, 40, 0.35)',
           borderWidth: 1,
           titleColor: '#ffffff',
           bodyColor: '#cbd5e1',
@@ -655,13 +655,13 @@ function renderApps() {
         <!-- Horizontal Action Buttons (Image 1) -->
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <!-- Selected button -->
-          <button onclick="selectActiveApp('${app.id}')" class="${isSelected ? 'bg-[#15803d]' : 'bg-[#1e293b] hover:bg-[#334155]'} text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+          <button onclick="selectActiveApp('${app.id}')" class="${isSelected ? 'bg-[#b91c1c]' : 'bg-[#1e293b] hover:bg-[#334155]'} text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
             <i class="fa-solid fa-file-lines text-xs"></i>
             <span>${isSelected ? 'Selected' : 'Select'}</span>
           </button>
 
           <!-- Rename button -->
-          <button onclick="renameAppPrompt('${app.id}', '${app.name}')" class="bg-[#16a34a] hover:bg-[#15803d] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
+          <button onclick="renameAppPrompt('${app.id}', '${app.name}')" class="bg-[#dc2626] hover:bg-[#b91c1c] text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1.5 transition-colors">
             <i class="fa-solid fa-pen text-xs"></i>
             <span>Rename</span>
           </button>
@@ -927,12 +927,12 @@ async function loadKeys() {
           <tr class="hover:bg-slate-900/40 transition-colors">
             <td class="px-6 py-4">
               <span class="key-chip" onclick="copyToClipboard('${k.key}')">
-                <i class="fa-regular fa-copy text-green-400 text-xs"></i>
+                <i class="fa-regular fa-copy text-red-400 text-xs"></i>
                 <span class="font-bold text-slate-200 select-all">${k.key}</span>
               </span>
             </td>
             <td class="px-6 py-4 text-slate-300">${durationText}</td>
-            <td class="px-6 py-4 text-green-400 font-bold">Lvl ${k.level}</td>
+            <td class="px-6 py-4 text-red-400 font-bold">Lvl ${k.level}</td>
             <td class="px-6 py-4 text-slate-300 font-mono">${k.currentUses || 0} / ${k.maxUses || 1}</td>
             <td class="px-6 py-4"><span class="${badgeClass}">${k.status}</span></td>
             <td class="px-6 py-4 text-slate-400">${k.usedByUsername || '—'}</td>
@@ -1068,17 +1068,17 @@ async function loadUsers() {
         return `
           <tr class="hover:bg-slate-900/40 transition-colors">
             <td class="px-6 py-4 font-bold text-white flex items-center gap-2">
-              <i class="fa-solid fa-user-circle text-green-400 text-sm"></i>
+              <i class="fa-solid fa-user-circle text-red-400 text-sm"></i>
               <span>${u.username}</span>
             </td>
             <td class="px-6 py-4">${hwidStatus}</td>
-            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-green-950/40 text-green-300 border border-green-800/40 font-mono text-[11px]">${u.maxLogins || 1} Device${(u.maxLogins || 1) > 1 ? 's' : ''}</span></td>
+            <td class="px-6 py-4"><span class="px-2 py-0.5 rounded bg-red-950/40 text-red-300 border border-red-800/40 font-mono text-[11px]">${u.maxLogins || 1} Device${(u.maxLogins || 1) > 1 ? 's' : ''}</span></td>
             <td class="px-6 py-4 text-slate-400">${u.ipAddress || '—'}</td>
             <td class="px-6 py-4 text-slate-300">${u.expiryDate.replace('T', ' ').substring(0, 19)}</td>
-            <td class="px-6 py-4 text-green-400 font-bold">Lvl ${u.level}</td>
+            <td class="px-6 py-4 text-red-400 font-bold">Lvl ${u.level}</td>
             <td class="px-6 py-4">${statusBadge}</td>
             <td class="px-6 py-4 text-right space-x-2">
-              <button onclick="resetHwid(${u.id})" title="Reset HWID" class="btn-secondary px-2 py-1 text-[11px]"><i class="fa-solid fa-unlock-keyhole text-green-400"></i> Reset HWID</button>
+              <button onclick="resetHwid(${u.id})" title="Reset HWID" class="btn-secondary px-2 py-1 text-[11px]"><i class="fa-solid fa-unlock-keyhole text-red-400"></i> Reset HWID</button>
               <button onclick="toggleBanUser(${u.id}, ${!isBanned})" title="${isBanned ? 'Unban' : 'Ban'}" class="${isBanned ? 'btn-secondary' : 'btn-danger'} px-2 py-1 text-[11px]">
                 <i class="fa-solid fa-ban"></i> ${isBanned ? 'Unban' : 'Ban'}
               </button>
@@ -1231,9 +1231,9 @@ function renderAdmins() {
     return `
       <tr class="hover:bg-slate-900/40 transition-colors">
         <td class="px-6 py-4 font-bold text-white flex items-center gap-2">
-          <i class="fa-solid fa-user-shield text-green-400 text-sm"></i>
+          <i class="fa-solid fa-user-shield text-red-400 text-sm"></i>
           <span>${esc(a.username)}</span>
-          ${isSelf ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-green-950/40 text-green-300 border border-green-800/40 text-[9px] uppercase">You</span>' : ''}
+          ${isSelf ? '<span class="ml-1 px-1.5 py-0.5 rounded bg-red-950/40 text-red-300 border border-red-800/40 text-[9px] uppercase">You</span>' : ''}
         </td>
         <td class="px-6 py-4"><span class="badge-active">Active</span></td>
         <td class="px-6 py-4 text-slate-300">${fmt(a.createdAt)}</td>
@@ -1308,7 +1308,7 @@ async function loadVars() {
 
       tbody.innerHTML = data.variables.map(v => `
         <tr class="hover:bg-slate-900/40 transition-colors">
-          <td class="px-6 py-4 font-bold text-green-400 font-mono">${v.name}</td>
+          <td class="px-6 py-4 font-bold text-red-400 font-mono">${v.name}</td>
           <td class="px-6 py-4 font-mono text-slate-300 max-w-xs truncate">${v.value}</td>
           <td class="px-6 py-4 text-slate-300">Level ${v.minLevel}+</td>
           <td class="px-6 py-4 text-slate-400">${v.updatedAt.replace('T', ' ').substring(0, 19)}</td>
@@ -1378,7 +1378,7 @@ async function loadFiles() {
               <i class="fa-solid fa-file-code text-cyan-400"></i>
               <span>${f.fileName}</span>
             </td>
-            <td class="px-6 py-4 font-mono text-green-400 select-all">${f.id}</td>
+            <td class="px-6 py-4 font-mono text-red-400 select-all">${f.id}</td>
             <td class="px-6 py-4 text-slate-400">${sizeKb}</td>
             <td class="px-6 py-4 text-slate-300">Level ${f.minLevel}+</td>
             <td class="px-6 py-4 text-slate-400">${f.uploadedAt.replace('T', ' ').substring(0, 19)}</td>
@@ -1457,7 +1457,7 @@ async function loadLogs() {
             <td class="px-6 py-3 text-slate-500">${l.timestamp.replace('T', ' ').substring(0, 19)}</td>
             <td class="px-6 py-3 ${sevClass}">[${l.severity}]</td>
             <td class="px-6 py-3 font-bold text-slate-200">${l.action}</td>
-            <td class="px-6 py-3 text-green-400">${l.username || '—'}</td>
+            <td class="px-6 py-3 text-red-400">${l.username || '—'}</td>
             <td class="px-6 py-3 text-slate-400 font-mono">${l.ipAddress || '—'}</td>
             <td class="px-6 py-3 text-slate-300 max-w-sm truncate">${l.details}</td>
           </tr>
@@ -1600,7 +1600,7 @@ function selectSdkLang(lang) {
   const secCpp = document.getElementById('sdkSectionCpp');
 
   if (lang === 'csharp') {
-    btnCs.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all bg-green-600 text-white shadow-lg shadow-green-600/30 flex items-center gap-2';
+    btnCs.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-bold transition-all bg-red-600 text-white shadow-lg shadow-red-600/30 flex items-center gap-2';
     btnCpp.className = 'px-5 py-2.5 rounded-xl font-mono text-xs font-semibold transition-all text-slate-400 hover:text-white bg-[#121522] border border-slate-800 flex items-center gap-2';
     secCs.classList.remove('hidden');
     secCpp.classList.add('hidden');
@@ -1836,14 +1836,14 @@ function showToast(message, type = 'info') {
     success: 'border-emerald-500/50 bg-[#0c1815]/95 text-emerald-300',
     error: 'border-rose-500/50 bg-[#1a0f12]/95 text-rose-300',
     warning: 'border-amber-500/50 bg-[#1a160d]/95 text-amber-300',
-    info: 'border-green-500/50 bg-[#0c1a12]/95 text-green-300'
+    info: 'border-slate-500/50 bg-[#12141a]/95 text-slate-200'
   };
 
   const icons = {
     success: 'fa-circle-check text-emerald-400',
     error: 'fa-circle-exclamation text-rose-400',
     warning: 'fa-triangle-exclamation text-amber-400',
-    info: 'fa-circle-info text-green-400'
+    info: 'fa-circle-info text-slate-300'
   };
 
   toast.className = `p-4 rounded-xl border shadow-xl flex items-center space-x-3 text-xs font-mono backdrop-blur-md pointer-events-auto transition-all duration-300 opacity-0 translate-y-2 ${colors[type] || colors.info}`;
