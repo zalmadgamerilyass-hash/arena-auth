@@ -123,6 +123,13 @@ namespace BlackoutAuth.Server.Data
             context.SaveChanges(); // Save admins first to get their IDs/names
 
             // --- Seed Separate Applications for Each Admin ---
+            // EMPIRE X application: the Discord bot adds its keys and users here
+            if (!context.Applications.Any(a => a.AdminUsername == "EMPIRE X"))
+            {
+                context.Applications.Add(new Application { Name = "EMPIRE X", OwnerId = "OWNER-EMPIRE", AdminUsername = "EMPIRE X" });
+                context.SaveChanges();
+            }
+
             // 1. DEXTER's Application
             if (!context.Applications.Any(a => a.AdminUsername == "DEXTER"))
             {
