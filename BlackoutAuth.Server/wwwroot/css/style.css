@@ -516,6 +516,7 @@ body.app-ready .site-bg-watermark {
   position: absolute;
   top: 0;
   left: 50%;
+  transform: translate(-50%, 0);
   width: 172px;
   height: 172px;
   z-index: 3;
