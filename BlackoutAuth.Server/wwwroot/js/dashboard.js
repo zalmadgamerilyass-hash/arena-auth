@@ -1,4 +1,4 @@
-// CHEAT OUSSAMA - ADMINISTRATIVE CONTROL SCRIPT
+// EMPIRE X - ADMINISTRATIVE CONTROL SCRIPT
 
 const API_BASE = '/api/admin';
 let adminToken = localStorage.getItem('blackout_admin_token') || null;
@@ -7,7 +7,7 @@ let appsCache = [];
 let chartInstance = null;
 
 const ADMIN_NAME_KEY = 'blackout_admin_name';
-const SUPER_ADMIN_USERNAME = 'CHEAT OUSSAMA';
+const SUPER_ADMIN_USERNAME = 'EMPIRE X';
 
 function isSuperAdmin() {
   return (localStorage.getItem(ADMIN_NAME_KEY) || '').trim().toLowerCase() === SUPER_ADMIN_USERNAME.toLowerCase();
@@ -1619,7 +1619,7 @@ function updateSdkCodeView() {
   const selectedAppId = sdkAppSel.value || (appsCache.length > 0 ? appsCache[0].id : '');
   const app = appsCache.find(a => a.id === selectedAppId) || (appsCache.length > 0 ? appsCache[0] : null);
 
-  const appName = app ? app.name : 'CheatOussamaApp';
+  const appName = app ? app.name : 'EmpireXApp';
   const ownerId = app ? app.ownerId : 'OWNER-001';
   const secret = app ? app.secret : 'cheat_secret_9999a8b7c6d5e4f321';
   const version = app ? app.version : '1.0';
@@ -1634,7 +1634,7 @@ class Program
 {
     static void Main()
     {
-        // 1. Initialize CHEAT OUSSAMA Client with your app credentials & enable Anti-Debug
+        // 1. Initialize EMPIRE X Client with your app credentials & enable Anti-Debug
         var auth = new ArenaApp(
             name: "${appName}",
             ownerId: "${ownerId}",
@@ -1730,7 +1730,7 @@ auth.Log("User initialized protected module.", "INFO");`;
 
 int main()
 {
-    // 1. Initialize CHEAT OUSSAMA Client with your app credentials
+    // 1. Initialize EMPIRE X Client with your app credentials
     Arena::Auth auth(
         "${appName}",
         "${ownerId}",
