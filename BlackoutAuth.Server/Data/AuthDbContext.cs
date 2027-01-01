@@ -51,26 +51,41 @@ namespace BlackoutAuth.Server.Data
             if (legacyAdmin != null)
             {
                 string migrationSalt = Guid.NewGuid().ToString("N");
-                legacyAdmin.Username = "CHEAT OUSSAMA";
+                legacyAdmin.Username = "EMPIRE X";
                 legacyAdmin.PasswordHash = HashPassword("CHEAT OUSSAMA", migrationSalt);
                 legacyAdmin.Salt = migrationSalt;
 
                 foreach (var legacyApp in context.Applications.Where(a => a.AdminUsername == "POWER X"))
                 {
-                    legacyApp.AdminUsername = "CHEAT OUSSAMA";
+                    legacyApp.AdminUsername = "EMPIRE X";
                 }
 
                 context.SaveChanges();
             }
 
-            // CHEAT OUSSAMA (password: CHEAT OUSSAMA)
-            if (!context.Admins.Any(a => a.Username == "CHEAT OUSSAMA"))
+            // Rename the previous default admin and its applications, keeping the current password
+            if (!context.Admins.Any(a => a.Username == "EMPIRE X"))
+            {
+                var previousAdmin = context.Admins.FirstOrDefault(a => a.Username == "CHEAT OUSSAMA");
+                if (previousAdmin != null)
+                {
+                    previousAdmin.Username = "EMPIRE X";
+                    foreach (var previousApp in context.Applications.Where(a => a.AdminUsername == "CHEAT OUSSAMA"))
+                    {
+                        previousApp.AdminUsername = "EMPIRE X";
+                    }
+                    context.SaveChanges();
+                }
+            }
+
+            // Default admin
+            if (!context.Admins.Any(a => a.Username == "EMPIRE X"))
             {
                 string salt = Guid.NewGuid().ToString("N");
                 string hash = HashPassword("CHEAT OUSSAMA", salt);
                 context.Admins.Add(new AdminUser
                 {
-                    Username = "CHEAT OUSSAMA",
+                    Username = "EMPIRE X",
                     PasswordHash = hash,
                     Salt = salt,
                     CreatedAt = DateTime.UtcNow
