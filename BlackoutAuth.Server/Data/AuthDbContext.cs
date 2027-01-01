@@ -52,7 +52,7 @@ namespace BlackoutAuth.Server.Data
             {
                 string migrationSalt = Guid.NewGuid().ToString("N");
                 legacyAdmin.Username = "EMPIRE X";
-                legacyAdmin.PasswordHash = HashPassword("CHEAT OUSSAMA", migrationSalt);
+                legacyAdmin.PasswordHash = HashPassword("EMPIRE X", migrationSalt);
                 legacyAdmin.Salt = migrationSalt;
 
                 foreach (var legacyApp in context.Applications.Where(a => a.AdminUsername == "POWER X"))
@@ -82,7 +82,7 @@ namespace BlackoutAuth.Server.Data
             if (!context.Admins.Any(a => a.Username == "EMPIRE X"))
             {
                 string salt = Guid.NewGuid().ToString("N");
-                string hash = HashPassword("CHEAT OUSSAMA", salt);
+                string hash = HashPassword("EMPIRE X", salt);
                 context.Admins.Add(new AdminUser
                 {
                     Username = "EMPIRE X",
