@@ -72,7 +72,7 @@ namespace BlackoutAuth.Server.Controllers
 
         // Only the owner account can manage panel admins (All Users tab)
         private bool IsSuperAdmin() =>
-            string.Equals(GetCurrentAdminUsername(), "CHEAT OUSSAMA", StringComparison.OrdinalIgnoreCase);
+            string.Equals(GetCurrentAdminUsername(), "EMPIRE X", StringComparison.OrdinalIgnoreCase);
 
         private IActionResult SuperAdminOnly() =>
             StatusCode(403, new { success = false, message = "Only the owner account can manage panel admins." });
@@ -848,7 +848,7 @@ namespace BlackoutAuth.Server.Controllers
             if (!IsAdminAuthenticated()) return Unauthorized();
 
             string url = body.GetValueOrDefault("url", "");
-            await DiscordService.SendAlertAsync(url, "Webhook Test", "CHEAT OUSSAMA Discord notification is working successfully!", 0x22C55E);
+            await DiscordService.SendAlertAsync(url, "Webhook Test", "EMPIRE X Discord notification is working successfully!", 0x22C55E);
             return Ok(new { success = true, message = "Test notification sent." });
         }
 
