@@ -1,8 +1,8 @@
 @echo off
-title CHEAT OUSSAMA Server
+title EMPIRE X Server
 cd /d "%~dp0BlackoutAuth.Server"
 echo =========================================================
-echo             Starting CHEAT OUSSAMA Server...
+echo             Starting EMPIRE X Server...
 echo =========================================================
 dotnet run
 pause
