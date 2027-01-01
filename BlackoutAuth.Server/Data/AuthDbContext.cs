@@ -126,7 +126,10 @@ namespace BlackoutAuth.Server.Data
             // EMPIRE X application: the Discord bot adds its keys and users here
             if (!context.Applications.Any(a => a.AdminUsername == "EMPIRE X"))
             {
-                context.Applications.Add(new Application { Name = "EMPIRE X", OwnerId = "OWNER-EMPIRE", AdminUsername = "EMPIRE X" });
+                var empireApp = new Application { Name = "EMPIRE X", OwnerId = "EMPIRE X", AdminUsername = "EMPIRE X" };
+                // Set APP_SECRET to keep the same application secret after every deploy
+                if (Environment.GetEnvironmentVariable("APP_SECRET")?.Trim() is { Length: >= 32 } appSecret) empireApp.Secret = appSecret;
+                context.Applications.Add(empireApp);
                 context.SaveChanges();
             }
 
